@@ -134,7 +134,7 @@ async def get_weather_text(city: str | None) -> str:
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=20)) as session:
             place = await _geocode(session, city)
             if not place:
-                return f"Город «{city}» не нашёл. Ты его сам придумал, зайка?"
+                return f"Город «{city}» не нашёл. Ты его сам придумал, долбоёб?"
             params = {
                 "latitude": place["latitude"],
                 "longitude": place["longitude"],

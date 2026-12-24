@@ -40,8 +40,27 @@ _cpu_mode = False
 _last_refused = False
 
 
+# Ласковые обращения пользователи просили убрать, а модель любит их по привычке.
+_PET_NAMES_RE = re.compile(
+    r"[,\s]*\b(?:зайк|зай(?=\b)|дорогуш|пупсик|солнышк|котик|котён|лапуш|малыш|душечк|голубчик|сладеньк)\w*"
+    r"(?:\s+(?:мо[йяеи]\w*))?\b",
+    re.IGNORECASE,
+)
+
+
+def strip_pet_names(text: str) -> str:
+    text = _PET_NAMES_RE.sub("", text)
+    text = re.sub(r"\s+([,.!?…])", r"\1", text)
+    text = re.sub(r"([.!?…]\s*),\s*", r"\1", text)
+    text = re.sub(r"^[,\s]+", "", text)
+    text = re.sub(r" {2,}", " ", text).strip()
+    # Первая буква предложения после вырезания могла стать строчной.
+    return re.sub(r"(^|[.!?…]\s+)([а-яёa-z])", lambda m: m.group(1) + m.group(2).upper(), text)
+
+
 def _clean(text: str) -> str:
     text = _THINK_RE.sub("", text or "").strip()
+    text = strip_pet_names(text)
     # Модель иногда подписывается своим именем или берёт ответ в кавычки.
     text = re.sub(rf"^\s*{re.escape(persona.NAME)}\s*[:：]\s*", "", text, flags=re.IGNORECASE)
     if len(text) > 2 and text[0] in "\"«" and text[-1] in "\"»":

@@ -39,6 +39,7 @@ def setup_bot(monkeypatch):
     bot.bot = SimpleNamespace(send_chat_action=AsyncMock(), send_message=AsyncMock())
     bot._capital_last.clear()
     bot._snap_last.clear()
+    bot._convo_last.clear()
     monkeypatch.setattr(scheduler, "is_lunch", lambda now=None: False)
     monkeypatch.setattr(bot.random, "random", lambda: 0.99)  # без спонтанных ответов
 
@@ -217,3 +218,81 @@ def test_first_sentences():
 
     assert texts.first_sentences("Раз. Два! Три? Четыре.", 3) == "Раз. Два! Три?"
     assert texts.first_sentences("Одно предложение", 3) == "Одно предложение"
+
+
+# --- Имена, теги, разговор, билды ---------------------------------------------------
+
+
+async def test_new_alias_and_forget():
+    msg = make_message("эдик, теперь откликайся на джарвис")
+    await bot.on_text(msg)
+    assert "джарвис" in msg.reply.call_args.args[0]
+    bot._convo_last.clear()
+
+    called = make_message("джарвис, как дела?", user_id=11)
+    await bot.on_text(called)
+    assert called.reply.await_count == 1
+
+    forget = make_message("эдик, больше не откликайся на джарвис")
+    await bot.on_text(forget)
+    bot._convo_last.clear()
+    ignored = make_message("джарвис, ау", user_id=12)
+    await bot.on_text(ignored)
+    ignored.reply.assert_not_awaited()
+
+
+async def test_alias_not_added_from_insult():
+    import names
+
+    assert await names.handle_command("эдик ты теперь дебил") is None
+    assert await names.handle_command("эдик отвечай на вопрос") is None
+
+
+async def test_reply_tags_with_username(monkeypatch):
+    seen = {}
+
+    async def fake_reply(chat_id, author, text="", spontaneous=False):
+        seen["author"] = author
+        return f"{author}, иди нахуй"
+
+    monkeypatch.setattr(bot.texts, "reply", fake_reply)
+    msg = make_message("эдик, привет")
+    await bot.on_text(msg)
+    assert seen["author"] == "@vasya"
+    assert msg.reply.call_args.args[0].startswith("@vasya")
+
+
+async def test_reply_tags_link_without_username(monkeypatch):
+    async def fake_reply(chat_id, author, text="", spontaneous=False):
+        return f"{author}, иди нахуй"
+
+    monkeypatch.setattr(bot.texts, "reply", fake_reply)
+    msg = make_message("эдик, привет")
+    msg.from_user.username = None
+    await bot.on_text(msg)
+    assert 'href="tg://user?id=10"' in msg.reply.call_args.args[0]
+    assert msg.reply.call_args.kwargs.get("parse_mode") == "HTML"
+
+
+async def test_conversation_continues_without_name():
+    first = make_message("эдик, привет")
+    await bot.on_text(first)
+    follow = make_message("а ты кто вообще")
+    await bot.on_text(follow)
+    assert follow.reply.await_count == 1
+    stranger = make_message("а ты кто вообще", user_id=55)
+    await bot.on_text(stranger)
+    stranger.reply.assert_not_awaited()
+
+
+async def test_build_from_guide():
+    msg = make_message("эдик, собери билд на снэпфаера")
+    await bot.on_text(msg)
+    text = msg.reply.call_args.args[0]
+    assert "Снэпфаер" in text and "Предметы" in text
+
+
+async def test_build_without_hero_lists_tiers():
+    msg = make_message("эдик, кинь билд")
+    await bot.on_text(msg)
+    assert "S:" in msg.reply.call_args.args[0]

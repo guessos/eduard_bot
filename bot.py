@@ -32,11 +32,13 @@ from aiogram.types import (
 )
 from PIL import Image
 
+import builds
 import clock
 import config
 import countries
 import db
 import image as img_module
+import names
 import scheduler
 import texts
 import weather
@@ -53,15 +55,22 @@ _spontaneous_last: dict[int, float] = {}
 _snap_last: dict[int, float] = {}
 _capital_last: dict[tuple[int, str], float] = {}
 SPONTANEOUS_COOLDOWN = 5 * 60
+# Бот ответил человеку — следующие пару минут его сообщения считаются продолжением разговора.
+CONVO_WINDOW = 120
+_convo_last: dict[tuple[int, int], float] = {}
 SNAP_COOLDOWN = 30
 CAPITAL_COOLDOWN = 60
 
 
 def author_name(message: Message) -> str:
+    """Как бот называет человека: @username, чтобы в ответе был тег. Без username — по имени,
+    а при отправке имя превратится в ссылку-упоминание (см. answer)."""
     u = message.from_user
     if not u:
         return "Аноним"
-    return u.first_name or u.full_name or (u.username and "@" + u.username) or "Аноним"
+    if u.username:
+        return "@" + u.username
+    return u.first_name or u.full_name or "Аноним"
 
 
 # --- Счётчик всех сообщений и похвала раз в 100 --------------------------------
@@ -89,10 +98,14 @@ async def praise_random(chat_id: int) -> None:
     user = await db.get_random_user(chat_id)
     if not user:
         return
-    name = user["full_name"] or user["username"] or "дружище"
+    name = "@" + user["username"] if user["username"] else (user["full_name"] or "дружище")
     text = await texts.praise(chat_id, user["user_id"], name)
-    mention = f'<a href="tg://user?id={user["user_id"]}">{_html(name)}</a>'
-    await bot.send_message(chat_id, f"🏆 {mention}\n\n{_html(text)}", parse_mode="HTML")
+    if user["username"]:
+        await bot.send_message(chat_id, f"🏆 {name}\n\n{text}"[:4096])
+    else:
+        mention = f'<a href="tg://user?id={user["user_id"]}">{_html(name)}</a>'
+        body = _html(text).replace(_html(name), mention)
+        await bot.send_message(chat_id, f"🏆 {mention}\n\n{body}", parse_mode="HTML")
     await db.save_turn(chat_id, "assistant", text)
 
 
@@ -106,7 +119,7 @@ dp.message.outer_middleware(CounterMiddleware())
 # --- Помощники ------------------------------------------------------------------
 
 
-def is_addressed(message: Message, text: str) -> bool:
+async def is_addressed(message: Message, text: str) -> bool:
     if message.chat.type == "private":
         return True
     reply = message.reply_to_message
@@ -115,12 +128,28 @@ def is_addressed(message: Message, text: str) -> bool:
     low = text.lower()
     if BOT_USERNAME and f"@{BOT_USERNAME.lower()}" in low:
         return True
-    words = set(re.findall(r"[а-яёa-z]+", low))
-    return any(name in words for name in config.BOT_NAMES)
+    return await names.mentioned(text)
+
+
+def in_conversation(message: Message) -> bool:
+    """Человек недавно получил ответ от бота — продолжаем болтать без обращения по имени."""
+    if not message.from_user:
+        return False
+    last = _convo_last.get((message.chat.id, message.from_user.id), 0)
+    return time.monotonic() - last < CONVO_WINDOW
 
 
 async def answer(message: Message, text: str) -> None:
-    await message.reply(text[:4096])
+    text = text[:4000]
+    u = message.from_user
+    if u and not u.username and u.first_name and u.first_name in text:
+        # Нет @username — тегаем ссылкой на профиль вместо голого имени.
+        mention = f'<a href="tg://user?id={u.id}">{_html(u.first_name)}</a>'
+        await message.reply(_html(text).replace(_html(u.first_name), mention), parse_mode="HTML")
+    else:
+        await message.reply(text)
+    if u:
+        _convo_last[(message.chat.id, u.id)] = time.monotonic()
     await db.save_turn(message.chat.id, "assistant", text)
 
 
@@ -144,13 +173,15 @@ async def with_typing(message: Message, coro):
 
 # --- Команды ----------------------------------------------------------------------
 
-HELP_TEXT = f"""Я {config.BOT_DISPLAY_NAME}, зайки. Что умею:
+HELP_TEXT = f"""Я {config.BOT_DISPLAY_NAME}. Что умею:
 
 /g — демотиватор из случайного фото и фраз чата
 /g текст1/текст2 — демотиватор со своими подписями (можно реплаем на фото)
 /duel @user1 @user2 — дуэль демотиваторов
 /weather город — прогноз погоды (на вчера или неделю назад, самый точный)
-/builds — билды на «Балаган безумия» (Dota 2)
+/builds — мини-аппка с билдами на «Балаган безумия» (Dota 2)
+/build герой — собрать билд прямо в чат (или «эдик, билд на Снэпфаера»)
+/names — на какие имена я откликаюсь («эдик, теперь откликайся на джарвис»)
 /stats — сколько я накопил фото и сообщений
 /h — эта справка
 
@@ -179,6 +210,17 @@ async def cmd_weather(message: Message, command: CommandObject) -> None:
     await answer(message, await weather.get_weather_text(command.args))
 
 
+@dp.message(Command("build", "bild"))
+async def cmd_build(message: Message, command: CommandObject) -> None:
+    hero = builds.find_hero(command.args or "")
+    await answer(message, await with_typing(message, texts.build_reply(hero)))
+
+
+@dp.message(Command("names", "imena"))
+async def cmd_names(message: Message) -> None:
+    await message.reply(await names.names_text())
+
+
 @dp.message(Command("builds", "bildy"))
 async def cmd_builds(message: Message) -> None:
     if not config.WEBAPP_URL:
@@ -190,7 +232,7 @@ async def cmd_builds(message: Message) -> None:
         # В группах Telegram не даёт web_app-кнопки — даём ссылку.
         button = InlineKeyboardButton(text="🎪 Открыть билды", url=config.WEBAPP_URL)
     await message.reply(
-        "Билды на «Балаган безумия», самые свежие. Не благодари, пупсик.",
+        "Билды на «Балаган безумия», самые свежие. Не благодари.",
         reply_markup=InlineKeyboardMarkup(inline_keyboard=[[button]]),
     )
 
@@ -320,7 +362,9 @@ async def handle_text(message: Message, text: str) -> None:
     name = author_name(message)
     await db.save_message(chat_id, text, name, message.from_user.id, message.message_id)
     await db.save_turn(chat_id, "user", text, name)
-    addressed = is_addressed(message, text)
+    addressed = await is_addressed(message, text)
+    # Без обращения, но человек только что болтал с ботом — тоже отвечаем (кроме лички, там и так всё).
+    chatting = not addressed and in_conversation(message)
 
     # 1. Обед: огрызаемся (не чаще раза в 30 секунд на чат).
     if scheduler.is_lunch():
@@ -329,13 +373,27 @@ async def handle_text(message: Message, text: str) -> None:
             await answer(message, await texts.lunch_snap())
         return
 
-    # 2. Погода: по обращению или короткой фразой «погода в Казани».
+    # 2. «Эдик, теперь откликайся на джарвис» / «больше не откликайся на джарвис».
+    if addressed:
+        reply_text = await names.handle_command(text)
+        if reply_text:
+            await answer(message, reply_text)
+            return
+
+    # 3. Билды на «Балаган безумия»: «эдик, собери билд на Снэпфаера».
+    if (addressed or chatting) and builds.wants_build(text):
+        hero = builds.find_hero(text)
+        if hero or "билд" in text.lower():
+            await answer(message, await with_typing(message, texts.build_reply(hero)))
+            return
+
+    # 4. Погода: по обращению или короткой фразой «погода в Казани».
     city = weather.extract_city_from_text(text)
     if city is not None and (addressed or len(text.split()) <= 6):
         await answer(message, await weather.get_weather_text(city))
         return
 
-    # 3. Столицы.
+    # 5. Столицы.
     found = countries.find_countries(text)
     fresh = []
     for c in found:
@@ -348,8 +406,8 @@ async def handle_text(message: Message, text: str) -> None:
         await answer(message, "\n".join(lines))
         return
 
-    # 4. Диалог.
-    if addressed:
+    # 6. Диалог.
+    if addressed or chatting:
         await answer(message, await with_typing(message, texts.reply(chat_id, name, text)))
         return
     now = time.monotonic()
@@ -363,6 +421,8 @@ BOT_COMMANDS = [
     BotCommand(command="duel", description="дуэль демотиваторов"),
     BotCommand(command="weather", description="прогноз погоды"),
     BotCommand(command="builds", description="билды на Балаган безумия"),
+    BotCommand(command="build", description="собрать билд на героя"),
+    BotCommand(command="names", description="мои имена"),
     BotCommand(command="stats", description="статистика"),
     BotCommand(command="h", description="справка"),
 ]
