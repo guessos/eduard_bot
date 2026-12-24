@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Балаган безумия — билды</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #120a14;
+    --panel: #1d1120;
+    --panel-2: #261629;
+    --line: #3d2440;
+    --gold: #e8b85a;
+    --gold-dim: #a8843f;
+    --red: #c8323c;
+    --text: #efe4d6;
+    --muted: #a8939f;
+    --S: #ff5a4e; --A: #f2a33a; --B: #e6d35a; --C: #7fb3e8; --D: #9a8ca0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.45 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+  body {
+    background:
+      radial-gradient(1200px 500px at 50% -200px, #3a1430 0%, transparent 70%),
+      repeating-linear-gradient(90deg, rgba(200,50,60,.05) 0 28px, transparent 28px 56px),
+      var(--bg);
+    min-height: 100vh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  header { text-align: center; padding: 22px 16px 8px; }
+  .tent { font-size: 34px; line-height: 1; filter: drop-shadow(0 2px 6px #000); }
+  h1 { margin: 6px 0 2px; font-family: Georgia, "Times New Roman", serif; font-size: 26px;
+    letter-spacing: .04em; color: var(--gold); text-shadow: 0 2px 0 #000, 0 0 18px rgba(232,184,90,.25); }
+  .sub { color: var(--muted); font-size: 13px; }
+  .sub b { color: var(--text); font-weight: 600; }
+  main { max-width: 720px; margin: 0 auto; padding: 8px 12px 28px; }
+  .tips { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px; margin: 10px 0 18px; }
+  .tips summary { cursor: pointer; color: var(--gold); font-weight: 700; list-style: none; }
+  .tips summary::-webkit-details-marker { display: none; }
+  .tips summary::after { content: " ▾"; color: var(--gold-dim); }
+  .tips[open] summary::after { content: " ▴"; }
+  .tips ul { margin: 10px 0 0; padding-left: 18px; }
+  .tips li { margin: 4px 0; }
+  .tier { margin: 18px 0 8px; display: flex; align-items: center; gap: 10px; }
+  .tier-badge { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center;
+    font: 800 18px Georgia, serif; color: #160b10; box-shadow: inset 0 -3px 0 rgba(0,0,0,.25); }
+  .tier-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+  .hero { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 8px 0;
+    overflow: hidden; }
+  .hero > button { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px;
+    padding: 8px 12px 8px 8px; cursor: pointer; }
+  .hero img.portrait { width: 88px; height: 50px; object-fit: cover; border-radius: 6px; background: #000;
+    border: 1px solid #000; }
+  .hero .name { font-weight: 700; font-size: 16px; }
+  .hero .en { color: var(--muted); font-size: 12px; }
+  .hero .souv-short { color: var(--gold); font-size: 12px; margin-top: 2px; }
+  .hero .chev { margin-left: auto; color: var(--gold-dim); transition: transform .2s; }
+  .hero.open .chev { transform: rotate(180deg); }
+  .details { display: none; padding: 4px 14px 14px; border-top: 1px dashed var(--line); }
+  .hero.open .details { display: block; }
+  .sec { margin-top: 12px; }
+  .sec h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--gold-dim); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 6px; padding: 4px 8px; font-size: 13px; }
+  .chip img { width: 28px; height: 21px; object-fit: cover; border-radius: 3px; }
+  .souv { background: var(--panel-2); border-left: 3px solid var(--gold); border-radius: 6px; padding: 6px 10px; margin: 6px 0; }
+  .souv .t { font-weight: 700; color: var(--gold); }
+  .souv .n { color: var(--muted); font-size: 13px; }
+  .tip { background: rgba(200,50,60,.08); border: 1px solid rgba(200,50,60,.3); border-radius: 6px; padding: 8px 10px; }
+  .src { margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .src a { color: var(--gold-dim); }
+  .empty { color: var(--muted); font-style: italic; font-size: 13px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 16px 24px; }
+  .err { text-align: center; color: var(--red); padding: 40px 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="tent">🎪</div>
+  <h1>Балаган безумия</h1>
+  <div class="sub">Midway of Madness · Dota 2 · обновлено <b id="updated">…</b></div>
+</header>
+<main id="app"><div class="empty" style="text-align:center;padding:40px">Загружаю билды…</div></main>
+<footer>Данные собраны по свежим гайдам и тир-листам. Статистики винрейтов по режиму в открытом доступе нет.</footer>
+
+<script>
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#120a14'); tg.setBackgroundColor('#120a14'); } catch (e) {} }
+
+  const CDN = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react';
+  const TIER_ORDER = ['S', 'A', 'B', 'C', 'D', '?'];
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const label = (x) => typeof x === 'string' ? x : (x.ru || x.en || x.name || '');
+  const srcLink = (u, i) => typeof u === 'string'
+    ? `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}</a>`
+    : `<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.what || 'источник')}</a>${u.date ? ` (${esc(new Date(u.date).toLocaleDateString('ru-RU'))})` : ''}`;
+
+  function chip(x, kind) {
+    const text = label(x);
+    const key = typeof x === 'object' && (x.key || (kind === 'items' && x.name));
+    const img = key ? `<img src="${CDN}/${kind}/${esc(key)}.png" alt="" loading="lazy" onerror="this.remove()">` : '';
+    const note = typeof x === 'object' && x.note ? ` <span class="en">· ${esc(x.note)}</span>` : '';
+    return `<span class="chip">${img}${esc(text)}${note}</span>`;
+  }
+
+  function section(title, items, render) {
+    if (!items || !items.length) return '';
+    return `<div class="sec"><h3>${title}</h3>${render(items)}</div>`;
+  }
+
+  function heroCard(h) {
+    const souvs = (h.souvenirs || []).filter((s) => label(s));
+    const first = souvs[0] ? label(souvs[0]) : '';
+    return `<div class="hero">
+      <button type="button" aria-expanded="false">
+        <img class="portrait" src="${CDN}/heroes/${esc(h.name)}.png" alt="" loading="lazy">
+        <div>
+          <div class="name">${esc(h.ru || h.name)}</div>
+          <div class="en">${esc(h.en && h.en !== h.ru ? h.en : '')}</div>
+          ${first ? `<div class="souv-short">🎁 ${esc(first)}</div>` : ''}
+        </div>
+        <span class="chev">▾</span>
+      </button>
+      <div class="details">
+        ${section('Сувениры', souvs, (xs) => xs.map((s) => `<div class="souv"><div class="t">${esc(label(s))}${s.en && s.ru ? ` <span class="en">(${esc(s.en)})</span>` : ''}</div>${s.note ? `<div class="n">${esc(s.note)}</div>` : ''}</div>`).join(''))}
+        ${section('Рейтинг сувениров', h.souvenirs_rated, (xs) => `<div class="chips">${xs.map((x) => `<span class="chip"><b style="color:var(--${esc((x.rating || '?')[0])}, var(--muted))">${esc((x.rating || '?')[0])}</b> ${esc(x.en || x.ru)}${(x.rating || '').length > 1 ? ` <span class="en">· ${esc(x.rating.slice(1).replace(/^[,\s]+/, ''))}</span>` : ''}</span>`).join('')}</div>`)}
+        ${section('Предметы', h.items, (xs) => `<div class="chips">${xs.map((x) => chip(x, 'items')).join('')}</div>`)}
+        ${section('Примочки', h.augments, (xs) => `<div class="chips">${xs.map((x) => chip(x)).join('')}</div>`)}
+        ${section('Улучшения', h.upgrades, (xs) => `<div class="chips">${xs.map((x) => chip(x)).join('')}</div>`)}
+        ${h.tip ? `<div class="sec"><h3>Как играть</h3><div class="tip">${esc(h.tip)}</div></div>` : ''}
+        ${!souvs.length && !(h.items || []).length && !h.tip ? '<div class="empty sec">Подробного билда пока нет.</div>' : ''}
+        ${(h.sources || []).length ? `<div class="src">Источники: ${h.sources.map(srcLink).join(' · ')}</div>` : ''}
+      </div>
+    </div>`;
+  }
+
+  function render(data) {
+    document.getElementById('updated').textContent = data.updated ? new Date(data.updated).toLocaleDateString('ru-RU') : '—';
+    const byTier = {};
+    for (const h of data.heroes || []) (byTier[h.tier || '?'] ||= []).push(h);
+    let html = '';
+    if ((data.tips || []).length) {
+      html += `<details class="tips"><summary>Общие советы по режиму</summary><ul>${data.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>`;
+    }
+    for (const t of TIER_ORDER) {
+      if (!byTier[t]) continue;
+      html += `<div class="tier"><div class="tier-badge" style="background:var(--${t === '?' ? 'D' : t})">${t}</div><div class="tier-line"></div></div>`;
+      html += byTier[t].map(heroCard).join('');
+    }
+    const app = document.getElementById('app');
+    app.innerHTML = html || '<div class="empty">Билдов пока нет.</div>';
+    app.querySelectorAll('.hero > button').forEach((b) => b.addEventListener('click', () => {
+      const card = b.parentElement;
+      const open = card.classList.toggle('open');
+      b.setAttribute('aria-expanded', open);
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+    }));
+  }
+
+  fetch('builds.json?v=' + Date.now())
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(() => { document.getElementById('app').innerHTML = '<div class="err">Не удалось загрузить билды. Попробуй позже.</div>'; });
+</script>
+</body>
+</html>

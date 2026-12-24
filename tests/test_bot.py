@@ -1,0 +1,188 @@
+from datetime import datetime
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
+
+import pytest
+from PIL import Image
+
+import bot
+import clock
+import config
+import countries
+import db
+import image
+import persona
+import scheduler
+import texts
+import weather
+
+
+def make_message(text, chat_type="supergroup", reply_to_bot=False, user_id=10, message_id=1):
+    reply = SimpleNamespace(from_user=SimpleNamespace(id=999), photo=None) if reply_to_bot else None
+    msg = SimpleNamespace(
+        text=text,
+        caption=None,
+        message_id=message_id,
+        chat=SimpleNamespace(id=-100, type=chat_type, title="t"),
+        from_user=SimpleNamespace(id=user_id, is_bot=False, first_name="Вася", full_name="Вася П", username="vasya"),
+        reply_to_message=reply,
+        entities=None,
+    )
+    msg.reply = AsyncMock()
+    return msg
+
+
+@pytest.fixture(autouse=True)
+def setup_bot(monkeypatch):
+    bot.BOT_ID = 999
+    bot.BOT_USERNAME = "edik_bot"
+    bot.bot = SimpleNamespace(send_chat_action=AsyncMock(), send_message=AsyncMock())
+    bot._capital_last.clear()
+    bot._snap_last.clear()
+    monkeypatch.setattr(scheduler, "is_lunch", lambda now=None: False)
+    monkeypatch.setattr(bot.random, "random", lambda: 0.99)  # без спонтанных ответов
+
+
+# --- Столицы -------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("Франция", "Франция"),
+        ("я был во Франции", "Франция"),
+        ("Китаем правит", "Китай"),
+        ("германея", "Германия"),
+        ("В Грузии вино", "Грузия"),
+        ("на Филиппинах", "Филиппины"),
+        ("Абхазия", "Абхазия"),
+        ("Южной Кореи", "Южная Корея"),
+    ],
+)
+def test_find_country(text, expected):
+    assert [c.name for c in countries.find_countries(text)][0] == expected
+
+
+@pytest.mark.parametrize("text", ["того гляди", "кубик", "мама мыла раму", "индейка", "испанский"])
+def test_no_false_country(text):
+    assert countries.find_countries(text) == []
+
+
+async def test_capital_reply():
+    msg = make_message("кто был в Японии?")
+    await bot.on_text(msg)
+    reply = msg.reply.call_args.args[0]
+    assert "Япония — столица Токио" in reply
+
+
+# --- Погода --------------------------------------------------------------------
+
+
+def test_weather_city_parse():
+    assert weather.extract_city_from_text("какая погода в Казани") == "Казани"
+    assert weather.extract_city_from_text("погода") == ""
+    assert weather.extract_city_from_text("привет") is None
+
+
+async def test_weather_message(monkeypatch):
+    called = {}
+
+    async def fake(city):
+        called["city"] = city
+        return "прогноз"
+
+    monkeypatch.setattr(weather, "get_weather_text", fake)
+    msg = make_message("погода в Москве")
+    await bot.on_text(msg)
+    assert called["city"] == "Москве"
+    msg.reply.assert_awaited_with("прогноз")
+
+
+# --- Диалог, обед ----------------------------------------------------------------
+
+
+async def test_reply_when_addressed_by_name():
+    msg = make_message("эдик, ты кто")
+    await bot.on_text(msg)
+    assert msg.reply.await_count == 1  # без LLM — запасное оскорбление
+
+
+async def test_reply_to_bot_message():
+    msg = make_message("ну и?", reply_to_bot=True)
+    await bot.on_text(msg)
+    assert msg.reply.await_count == 1
+
+
+async def test_silent_when_not_addressed():
+    msg = make_message("просто болтаем")
+    await bot.on_text(msg)
+    msg.reply.assert_not_awaited()
+
+
+async def test_lunch_snap(monkeypatch):
+    monkeypatch.setattr(scheduler, "is_lunch", lambda now=None: True)
+    msg = make_message("эдик, привет")
+    await bot.on_text(msg)
+    assert msg.reply.call_args.args[0] in persona._SNAPS
+
+
+def test_lunch_window():
+    import importlib
+
+    mod = importlib.reload(scheduler)
+    assert mod.is_lunch(datetime(2026, 12, 24, 14, 0, tzinfo=clock.MSK))
+    assert mod.is_lunch(datetime(2026, 12, 24, 14, 59, tzinfo=clock.MSK))
+    assert not mod.is_lunch(datetime(2026, 12, 24, 15, 0, tzinfo=clock.MSK))
+    assert not mod.is_lunch(datetime(2026, 12, 24, 13, 59, tzinfo=clock.MSK))
+
+
+# --- Похвала, прожарка -------------------------------------------------------------
+
+
+async def test_counter_and_praise(monkeypatch):
+    monkeypatch.setattr(config, "PRAISE_EVERY", 3)
+    praised = []
+
+    async def fake_praise(chat_id):
+        praised.append(chat_id)
+
+    monkeypatch.setattr(bot, "praise_random", fake_praise)
+    mw = bot.CounterMiddleware()
+    handler = AsyncMock()
+    from aiogram.types import Chat, Message, User
+
+    for i in range(7):
+        m = Message(
+            message_id=i,
+            date=datetime.now(),
+            chat=Chat(id=-100, type="supergroup"),
+            from_user=User(id=5, is_bot=False, first_name="A"),
+            text="x",
+        )
+        await mw(handler, m, {})
+    import asyncio
+
+    await asyncio.sleep(0)
+    assert praised == [-100, -100]
+    assert await db.kv_get("main_chat_id") == "-100"
+
+
+async def test_roast_target():
+    await db.save_message(-100, "я сегодня молодец", "Петя", 7, message_id=55)
+    await db.save_message(-100, "сообщение бота", "Бот", 999, message_id=56)
+    target = await db.get_recent_message_for_roast(-100, 30, 999)
+    assert target["message_id"] == 55
+    assert await texts.roast(-100, "Петя", target["text"])
+
+
+# --- Новогодний бред и демотиватор ------------------------------------------------
+
+
+async def test_ny_bred_min_length():
+    text = await texts.ny_bred(datetime(2027, 1, 1, 3, 0, tzinfo=clock.MSK))
+    assert len(text) >= config.NY_BRED_MIN_LEN
+
+
+def test_demotivator_png():
+    data = image.make_demotivator(Image.new("RGB", (300, 200), "red"), "строка один", "строка два")
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
