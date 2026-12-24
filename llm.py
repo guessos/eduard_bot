@@ -11,6 +11,7 @@ Ollama (бесплатно, локально, по умолчанию), OpenRout
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import re
 
@@ -26,10 +27,14 @@ _lock = asyncio.Lock()
 
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 _REFUSAL_RE = re.compile(
-    r"(я не могу|не могу помочь|не буду|как (?:ии|языковая модель|искусственный)|i can'?t|i cannot|"
+    r"(не могу помочь|не могу выполнить|как (?:ии|языковая модель|искусственный)|i can'?t|i cannot|"
     r"i'm sorry|извините, но|оскорбительн|неуместн|уважительн)",
     re.IGNORECASE,
 )
+
+# Ollama на видеокарте может падать (например, «CUDA error» при старом драйвере).
+# Тогда переключаемся на процессор через родной API Ollama, где можно передать num_gpu=0.
+_cpu_mode = False
 
 
 def _clean(text: str) -> str:
@@ -45,30 +50,65 @@ async def complete(messages: list[dict], max_tokens: int = 300, temperature: flo
     """Один запрос к модели. None — если ошибка, пусто или отказ."""
     if not config.LLM_ENABLED:
         return None
-    payload = {
-        "model": config.LLM_MODEL,
-        "messages": messages,
-        "max_tokens": max_tokens,
-        "temperature": config.LLM_TEMPERATURE if temperature is None else temperature,
-    }
-    headers = {"Authorization": f"Bearer {config.LLM_API_KEY}"}
+    global _cpu_mode
+    temp = config.LLM_TEMPERATURE if temperature is None else temperature
     try:
         async with _lock:
             timeout = aiohttp.ClientTimeout(total=config.LLM_TIMEOUT_SEC)
             async with aiohttp.ClientSession(timeout=timeout) as session:
-                async with session.post(f"{config.LLM_BASE_URL}/chat/completions", json=payload, headers=headers) as r:
-                    if r.status != 200:
-                        log.warning("LLM ответила %s: %s", r.status, (await r.text())[:300])
+                if not (_cpu_mode or config.LLM_FORCE_CPU):
+                    payload = {"model": config.LLM_MODEL, "messages": messages, "max_tokens": max_tokens, "temperature": temp}
+                    headers = {"Authorization": f"Bearer {config.LLM_API_KEY}"}
+                    async with session.post(f"{config.LLM_BASE_URL}/chat/completions", json=payload, headers=headers) as r:
+                        body = await r.text()
+                    if r.status == 200:
+                        data = _json(body)
+                        return _finish(data["choices"][0]["message"]["content"] if data else None, body)
+                    log.warning("LLM ответила %s: %s", r.status, body[:300])
+                    if not ("CUDA" in body and _is_ollama()):
                         return None
-                    data = await r.json(content_type=None)
-    except (aiohttp.ClientError, TimeoutError, ValueError) as exc:
+                    log.warning("Видеокарта не тянет Ollama, дальше считаем на процессоре (медленнее).")
+                    _cpu_mode = True
+                payload = {
+                    "model": config.LLM_MODEL,
+                    "messages": messages,
+                    "stream": False,
+                    "options": {"num_gpu": 0, "num_predict": max_tokens, "temperature": temp},
+                }
+                async with session.post(f"{_ollama_root()}/api/chat", json=payload) as r:
+                    body = await r.text()
+                if r.status != 200:
+                    log.warning("Ollama (процессор) ответила %s: %s", r.status, body[:300])
+                    return None
+                data = _json(body)
+                return _finish((data or {}).get("message", {}).get("content"), body)
+    except (aiohttp.ClientError, TimeoutError, ValueError, KeyError, IndexError, TypeError) as exc:
         log.warning("LLM недоступна: %s", exc)
         return None
+
+
+def _is_ollama() -> bool:
+    return ":11434" in config.LLM_BASE_URL
+
+
+def _ollama_root() -> str:
+    url = config.LLM_BASE_URL
+    return url[: -len("/v1")] if url.endswith("/v1") else url
+
+
+def _json(body: str):
     try:
-        text = _clean(data["choices"][0]["message"]["content"])
-    except (KeyError, IndexError, TypeError):
-        log.warning("Странный ответ LLM: %s", str(data)[:300])
+        return json.loads(body)
+    except ValueError:
         return None
+
+
+def _finish(raw: str | None, body: str) -> str | None:
+    """Чистит ответ модели; None — если пусто или отказ."""
+    if raw is None:
+        log.warning("Странный ответ LLM: %s", body[:300])
+        return None
+    text = _clean(raw)
     if not text:
         return None
     if _REFUSAL_RE.search(text[:200]):

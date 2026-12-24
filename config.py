@@ -45,6 +45,8 @@ LLM_API_KEY = os.getenv("LLM_API_KEY", "ollama")
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen2.5:7b")
 LLM_TIMEOUT_SEC = _int("LLM_TIMEOUT_SEC", 120)
 LLM_TEMPERATURE = _float("LLM_TEMPERATURE", 1.0)
+# Только для Ollama: считать на процессоре, а не на видеокарте (медленнее, но работает при проблемах с CUDA).
+LLM_FORCE_CPU = _flag("LLM_FORCE_CPU", False)
 HISTORY_LIMIT = _int("HISTORY_LIMIT", 30)
 
 # --- Поведение ----------------------------------------------------------------

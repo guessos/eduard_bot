@@ -14,7 +14,7 @@ from countries import Country
 
 # Нежная концовка в обычном диалоге: «Люблю тебя, пиздюк.», «Обнимаю, зайка!» и т.п.
 _AFFECTION_TAIL = re.compile(
-    r"(?:(?<=[.!?…)])|^)\s*[^.!?…]*\b(?:люблю\s+(?:тебя|вас)|обнимаю|целую|чмоки|целу[ею]м)\b[^.!?…]*[.!?…)]*\s*$",
+    r"(?:(?<=[.!?…)])|^)\s*[^.!?…]*\b(?:люблю\s+(?:тебя|вас)|обнимаю|целую|чмок\w*|целу[ею]м)\b[^.!?…]*[.!?…)]*\s*$",
     re.IGNORECASE,
 )
 
@@ -25,11 +25,13 @@ def strip_affection(text: str) -> str:
     return cut if len(cut) >= 10 else text
 
 
-async def reply(chat_id: int, author: str, spontaneous: bool = False) -> str:
+async def reply(chat_id: int, author: str, text: str = "", spontaneous: bool = False) -> str:
     history = await db.get_history(chat_id, config.HISTORY_LIMIT)
-    prompt = (persona.PROMPT_SPONTANEOUS if spontaneous else persona.PROMPT_REPLY).format(author=author)
-    text = await llm.ask(prompt, history)
-    return strip_affection(text) if text else persona.fallback_insult(author)
+    # Последняя реплика уже есть в истории, но модель лучше держит тему, если повторить её в задании.
+    template = persona.PROMPT_SPONTANEOUS if spontaneous else persona.PROMPT_REPLY
+    prompt = template.format(author=author, text=(text or "…")[:500])
+    answer = await llm.ask(prompt, history)
+    return strip_affection(answer) if answer else persona.fallback_insult(author)
 
 
 async def roast(chat_id: int, author: str, text: str) -> str:

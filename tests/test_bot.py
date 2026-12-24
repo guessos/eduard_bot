@@ -194,3 +194,19 @@ def test_strip_affection_tail():
     assert texts.strip_affection("Иди нахуй, зайка. Люблю тебя, пиздюк.") == "Иди нахуй, зайка."
     assert texts.strip_affection("Купи Камри, хуйло. Обнимаю!") == "Купи Камри, хуйло."
     assert texts.strip_affection("Ну ты и мудак, дорогуша.") == "Ну ты и мудак, дорогуша."
+
+
+async def test_reply_prompt_contains_message(monkeypatch):
+    import llm
+    import texts
+
+    seen = {}
+
+    async def fake_ask(instruction, history=None, max_tokens=300):
+        seen["prompt"] = instruction
+        return "За «Зенит», дорогуша. Люблю тебя, пиздюк."
+
+    monkeypatch.setattr(llm, "ask", fake_ask)
+    answer = await texts.reply(-100, "Вася", "эдик за какую команду болеешь?")
+    assert "за какую команду болеешь" in seen["prompt"]
+    assert answer == "За «Зенит», дорогуша."

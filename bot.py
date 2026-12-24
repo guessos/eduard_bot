@@ -350,12 +350,12 @@ async def handle_text(message: Message, text: str) -> None:
 
     # 4. Диалог.
     if addressed:
-        await answer(message, await with_typing(message, texts.reply(chat_id, name)))
+        await answer(message, await with_typing(message, texts.reply(chat_id, name, text)))
         return
     now = time.monotonic()
     if random.random() < config.SPONTANEOUS_CHANCE and now - _spontaneous_last.get(chat_id, 0) > SPONTANEOUS_COOLDOWN:
         _spontaneous_last[chat_id] = now
-        await answer(message, await texts.reply(chat_id, name, spontaneous=True))
+        await answer(message, await texts.reply(chat_id, name, text, spontaneous=True))
 
 
 BOT_COMMANDS = [
