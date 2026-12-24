@@ -185,6 +185,10 @@ HELP_TEXT = f"""Я {config.BOT_DISPLAY_NAME}. Что умею:
 /stats — сколько я накопил фото и сообщений
 /h — эта справка
 
+Всё это можно и словами: «эдик, сделай демотиватор», «эдик, демотиватор с подписью жизнь/боль»,
+«эдик, дуэль @user1 @user2», «эдик, статистика», «эдик, покажи билды», «эдик, билд на Снэпфаера».
+Можно кинуть фото с подписью «эдик, сделай демотиватор» — сделаю из него.
+
 Ещё: напиши «{config.BOT_NAMES[0] if config.BOT_NAMES else 'бот'}, ...» или ответь на моё сообщение — поболтаем.
 Напиши название страны — скажу столицу. «Какая погода в Казани» — тоже пойму."""
 
@@ -256,11 +260,15 @@ async def _download_image(file_id: str) -> Image.Image:
 
 @dp.message(Command("g"))
 async def cmd_generate(message: Message) -> None:
-    chat_id = message.chat.id
     if scheduler.is_lunch():
         await answer(message, await texts.lunch_snap())
         return
-    captions = parse_caption_args(message.text or "")
+    await make_demotivator(message, parse_caption_args(message.text or ""))
+
+
+async def make_demotivator(message: Message, captions: tuple[str, str] | None) -> None:
+    """Демотиватор: подписи свои или случайные из чата, картинка — из реплая, из самого сообщения или случайная."""
+    chat_id = message.chat.id
     if captions is not None:
         line1, line2 = captions
         missing = (not line1) + (not line2)
@@ -280,7 +288,9 @@ async def cmd_generate(message: Message) -> None:
         line2 = found[1] if len(found) > 1 else ""
 
     reply = message.reply_to_message
-    if reply and reply.photo:
+    if getattr(message, "photo", None):
+        file_id = message.photo[-1].file_id  # фото с подписью «эдик, сделай демотиватор»
+    elif reply and reply.photo:
         file_id = reply.photo[-1].file_id
     else:
         file_id = await db.get_random_photo(chat_id)
@@ -306,10 +316,15 @@ async def _resolve_mention(message: Message, username: str) -> tuple[int | None,
 
 @dp.message(Command("duel"))
 async def cmd_duel(message: Message) -> None:
+    await run_duel(message, message.text or "")
+
+
+async def run_duel(message: Message, text: str) -> None:
     chat_id = message.chat.id
-    mentions = re.findall(r"@([a-zA-Z0-9_]{3,})", message.text or "")
+    bot_tag = BOT_USERNAME.lower()
+    mentions = [m for m in re.findall(r"@([a-zA-Z0-9_]{3,})", text) if m.lower() != bot_tag]
     if len(mentions) < 2:
-        await message.reply("Укажи двух участников: /duel @user1 @user2")
+        await message.reply("Укажи двух участников: «эдик, дуэль @user1 @user2» или /duel @user1 @user2")
         return
     (uid1, name1), (uid2, name2) = [await _resolve_mention(message, m) for m in mentions[:2]]
     missing = [f"@{m}" for m, uid in ((mentions[0], uid1), (mentions[1], uid2)) if not uid]
@@ -337,6 +352,54 @@ async def cmd_duel(message: Message) -> None:
     await message.answer_photo(BufferedInputFile(demo1, "duel1.png"), caption=f"🥊 {name1}")
     await message.answer_photo(BufferedInputFile(demo2, "duel2.png"), caption=f"🥊 {name2}")
     await message.answer_poll(question="Кто обоссался сильнее?", options=[name1, name2], is_anonymous=False)
+
+
+# --- Текстовые команды: «эдик, сделай демотиватор» ------------------------------
+
+_DEMO_RE = re.compile(r"демотив\w*|\bдем(?:к|ик)\w*", re.IGNORECASE)
+_DUEL_RE = re.compile(r"дуэл\w*|баттл\w*|батл\w*", re.IGNORECASE)
+_STATS_RE = re.compile(r"статистик|\bстат[ауы]?\b", re.IGNORECASE)
+_HELP_RE = re.compile(r"что (?:ты )?умеешь|\bпомощь\b|\bсправк|\bкоманды\b|\bхелп\b", re.IGNORECASE)
+_NAMES_RE = re.compile(r"как тебя зовут|на что (?:ты )?откликаешься|на какие имена|твои имена|список имён|список имен", re.IGNORECASE)
+_APP_RE = re.compile(r"мини-?ап\w*|\bаппк\w*|\bприложени\w*", re.IGNORECASE)
+
+
+def demo_captions_from_text(text: str) -> tuple[str, str] | None:
+    """«эдик, сделай демотиватор с подписью жизнь/боль» → ("жизнь", "боль"); без подписи — None (случайные фразы)."""
+    m = _DEMO_RE.search(text)
+    rest = text[m.end():] if m else ""
+    rest = re.sub(r"^\s*(?:с\s+)?(?:подпис\w*|текст\w*|надпис\w*)?[\s:\-—«\"]*", "", rest, flags=re.IGNORECASE)
+    rest = rest.strip().strip("»\"").strip()
+    if not rest:
+        return None
+    first, _, second = rest.partition("/")
+    return first.strip(), second.strip()
+
+
+async def run_text_command(message: Message, text: str) -> bool:
+    """Выполняет команду, сказанную словами. True — команда найдена и выполнена."""
+    if _DEMO_RE.search(text):
+        if _DUEL_RE.search(text):
+            await run_duel(message, text)
+        else:
+            await make_demotivator(message, demo_captions_from_text(text))
+        return True
+    if _DUEL_RE.search(text) and len(re.findall(r"@[a-zA-Z0-9_]{3,}", text)) >= 2:
+        await run_duel(message, text)
+        return True
+    if _STATS_RE.search(text):
+        await cmd_stats(message)
+        return True
+    if _NAMES_RE.search(text):
+        await cmd_names(message)
+        return True
+    if _HELP_RE.search(text):
+        await cmd_help(message)
+        return True
+    if _APP_RE.search(text) or re.search(r"\bбилды\b", text, re.IGNORECASE) and not builds.find_hero(text):
+        await cmd_builds(message)
+        return True
+    return False
 
 
 # --- Обычные сообщения -----------------------------------------------------------
@@ -380,7 +443,11 @@ async def handle_text(message: Message, text: str) -> None:
             await answer(message, reply_text)
             return
 
-    # 3. Билды на «Балаган безумия»: «эдик, собери билд на Снэпфаера».
+    # 3. Команды словами: «эдик, сделай демотиватор», «эдик, дуэль @a @b», «эдик, статистика»…
+    if addressed and await run_text_command(message, text):
+        return
+
+    # 3б. Билды на «Балаган безумия»: «эдик, собери билд на Снэпфаера».
     if (addressed or chatting) and builds.wants_build(text):
         hero = builds.find_hero(text)
         if hero or "билд" in text.lower():

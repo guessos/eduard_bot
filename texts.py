@@ -40,8 +40,24 @@ async def reply(chat_id: int, author: str, text: str = "", spontaneous: bool = F
     # Последняя реплика уже есть в истории, но модель лучше держит тему, если повторить её в задании.
     template = persona.PROMPT_SPONTANEOUS if spontaneous else persona.PROMPT_REPLY
     prompt = template.format(author=author, text=(text or "…")[:500])
+    if not spontaneous and wants_info(text):
+        # Вопрос по делу: даём модели место на нормальный ответ и не режем его.
+        answer = await llm.ask(prompt, history, max_tokens=450)
+        return strip_affection(answer) if answer else persona.fallback_insult(author)
     answer = await llm.ask(prompt, history, max_tokens=160)
     return first_sentences(strip_affection(answer), 3) if answer else persona.fallback_insult(author)
+
+
+_INFO_RE = re.compile(
+    r"\?|\b(?:расскажи|объясни|поясни|подскажи|посоветуй|напиши|переведи|посчитай|сколько|почему|зачем|"
+    r"как(?:ой|ая|ое|ие|ого|им)?|что такое|кто такой|кто такая|где|когда|чем|составь|придумай|помоги|дай)\b",
+    re.IGNORECASE,
+)
+
+
+def wants_info(text: str) -> bool:
+    """Похоже на запрос информации/помощи, а не на болтовню."""
+    return bool(_INFO_RE.search(text or ""))
 
 
 async def roast(chat_id: int, author: str, text: str) -> str:

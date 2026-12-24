@@ -296,3 +296,76 @@ async def test_build_without_hero_lists_tiers():
     msg = make_message("эдик, кинь билд")
     await bot.on_text(msg)
     assert "S:" in msg.reply.call_args.args[0]
+
+
+# --- Текстовые команды ---------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("эдик, сделай демотиватор", None),
+        ("эдик сделай демку", None),
+        ("эдик, демотиватор с подписью жизнь/боль", ("жизнь", "боль")),
+        ("эдик, сделай демотиватор: «я устал»", ("я устал", "")),
+    ],
+)
+def test_demo_captions_from_text(text, expected):
+    assert bot.demo_captions_from_text(text) == expected
+
+
+async def test_text_command_makes_demotivator(monkeypatch):
+    calls = {}
+
+    async def fake_make(message, captions):
+        calls["captions"] = captions
+
+    monkeypatch.setattr(bot, "make_demotivator", fake_make)
+    msg = make_message("эдик, сделай демотиватор с подписью жизнь/боль")
+    await bot.on_text(msg)
+    assert calls["captions"] == ("жизнь", "боль")
+
+
+async def test_text_command_needs_address(monkeypatch):
+    called = []
+
+    async def fake_make(message, captions):
+        called.append(captions)
+
+    monkeypatch.setattr(bot, "make_demotivator", fake_make)
+    await bot.on_text(make_message("видел вчера демотиватор смешной"))
+    assert called == []
+
+
+async def test_text_command_stats_and_duel(monkeypatch):
+    seen = []
+
+    async def fake_duel(message, text):
+        seen.append("duel")
+
+    async def fake_stats(message):
+        seen.append("stats")
+
+    monkeypatch.setattr(bot, "run_duel", fake_duel)
+    monkeypatch.setattr(bot, "cmd_stats", fake_stats)
+    await bot.on_text(make_message("эдик, дуэль @petya @masha"))
+    await bot.on_text(make_message("эдик, покажи статистику", user_id=20))
+    assert seen == ["duel", "stats"]
+
+
+async def test_info_question_gets_long_answer(monkeypatch):
+    import llm
+    import texts
+
+    seen = {}
+
+    async def fake_ask(instruction, history=None, max_tokens=300):
+        seen["max_tokens"] = max_tokens
+        return "Раз. Два. Три. Четыре. Пять."
+
+    monkeypatch.setattr(llm, "ask", fake_ask)
+    answer = await texts.reply(-100, "@vasya", "эдик, объясни что такое инфляция")
+    assert seen["max_tokens"] >= 400
+    assert answer.endswith("Пять.")
+    short = await texts.reply(-100, "@vasya", "эдик ты лох")
+    assert short == "Раз. Два. Три."
