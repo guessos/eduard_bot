@@ -210,3 +210,10 @@ async def test_reply_prompt_contains_message(monkeypatch):
     answer = await texts.reply(-100, "Вася", "эдик за какую команду болеешь?")
     assert "за какую команду болеешь" in seen["prompt"]
     assert answer == "За «Зенит», дорогуша."
+
+
+def test_first_sentences():
+    import texts
+
+    assert texts.first_sentences("Раз. Два! Три? Четыре.", 3) == "Раз. Два! Три?"
+    assert texts.first_sentences("Одно предложение", 3) == "Одно предложение"

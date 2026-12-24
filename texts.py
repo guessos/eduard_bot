@@ -19,6 +19,15 @@ _AFFECTION_TAIL = re.compile(
 )
 
 
+_SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
+
+
+def first_sentences(text: str, limit: int) -> str:
+    """Маленькая модель любит растекаться мыслью — оставляем первые limit предложений."""
+    parts = _SENTENCE_END.split(text.strip())
+    return " ".join(parts[:limit])
+
+
 def strip_affection(text: str) -> str:
     """Отрезает последнее предложение, если это признание в любви. Если других предложений нет — оставляет как есть."""
     cut = _AFFECTION_TAIL.sub("", text).rstrip()
@@ -30,8 +39,8 @@ async def reply(chat_id: int, author: str, text: str = "", spontaneous: bool = F
     # Последняя реплика уже есть в истории, но модель лучше держит тему, если повторить её в задании.
     template = persona.PROMPT_SPONTANEOUS if spontaneous else persona.PROMPT_REPLY
     prompt = template.format(author=author, text=(text or "…")[:500])
-    answer = await llm.ask(prompt, history)
-    return strip_affection(answer) if answer else persona.fallback_insult(author)
+    answer = await llm.ask(prompt, history, max_tokens=160)
+    return first_sentences(strip_affection(answer), 3) if answer else persona.fallback_insult(author)
 
 
 async def roast(chat_id: int, author: str, text: str) -> str:
