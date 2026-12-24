@@ -369,3 +369,70 @@ async def test_info_question_gets_long_answer(monkeypatch):
     assert answer.endswith("Пять.")
     short = await texts.reply(-100, "@vasya", "эдик ты лох")
     assert short == "Раз. Два. Три."
+
+
+async def test_lunch_snap_uses_model(monkeypatch):
+    import llm
+    import texts
+
+    seen = {}
+
+    async def fake_ask(instruction, history=None, max_tokens=300):
+        seen["prompt"] = instruction
+        return "Я жру котлету, а ты со своей погодой. Отъебись до трёх."
+
+    monkeypatch.setattr(llm, "ask", fake_ask)
+    answer = await texts.lunch_snap("@vasya", "эдик какая погода")
+    assert "какая погода" in seen["prompt"]
+    assert answer.startswith("Я жру котлету")
+
+
+def test_cut_foreign():
+    import llm
+
+    assert llm.cut_foreign("Марси — топ. Только вместо Лады给出的回复") == "Марси — топ."
+
+
+def test_builds_json_valid():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parent.parent / "tools" / "validate_builds.py"
+    spec = importlib.util.spec_from_file_location("validate_builds", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.check() == []
+
+
+async def test_experimental_build_command(monkeypatch):
+    seen = {}
+
+    async def fake_exp(hero):
+        seen["hero"] = hero and hero["name"]
+        return "🧪 угар"
+
+    monkeypatch.setattr(bot.texts, "experimental_build", fake_exp)
+    msg = make_message("эдик, собери экспериментальный билд на марси")
+    await bot.on_text(msg)
+    assert seen["hero"] == "marci"
+
+
+async def test_run_help_command(monkeypatch):
+    seen = {}
+
+    async def fake_help(hero, text):
+        seen["hero"] = hero and hero["name"]
+        return "🆘 разбор"
+
+    monkeypatch.setattr(bot.texts, "run_help", fake_help)
+    msg = make_message("эдик, помоги, наролилось: снэпфаер, сувениры Spread Shooter и Autocannon")
+    await bot.on_text(msg)
+    assert seen["hero"] == "snapfire"
+
+
+async def test_run_help_fallback_without_model():
+    import builds
+    import texts
+
+    text = await texts.run_help(builds.find_hero("снэпфаер"), "наролилось Spread Shooter")
+    assert "Snapfire" in text or "Снэпфаер" in text

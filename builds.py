@@ -79,6 +79,30 @@ def _match(key: str, low: str, words: list[str]) -> int:
     return score
 
 
+_EXPERIMENT_RE = re.compile(r"эксперимент\w*|угарн\w*|рофл\w*|прикольн\w* билд|забавн\w* билд|ебанут\w* билд", re.IGNORECASE)
+_HELP_RE = re.compile(r"наролил\w*|нароллил\w*|выпал\w*|выпало|предложил\w*|дали на выбор|на выбор|что брать из", re.IGNORECASE)
+
+
+def wants_experiment(text: str) -> bool:
+    return bool(_EXPERIMENT_RE.search(text))
+
+
+def wants_run_help(text: str) -> bool:
+    """«эдик, помоги: наролилось Марси, Tempest Wraps и Springstep Boots» — совет по факту забега."""
+    return bool(_HELP_RE.search(text))
+
+
+def item_pool() -> list[str]:
+    """Все предметы и реликвии, которые встречаются в билдах, — сырьё для экспериментов."""
+    seen: dict[str, None] = {}
+    for h in load()["heroes"]:
+        for i in h.get("items", []):
+            name = i.get("en") or i.get("name")
+            if name:
+                seen.setdefault(name, None)
+    return list(seen)
+
+
 def has_full_build(hero: dict) -> bool:
     return bool(hero.get("items"))
 
@@ -104,6 +128,8 @@ def format_build(hero: dict) -> str:
         lines.append("📈 Улучшения: " + ", ".join(hero["upgrades"]))
     if hero.get("tip"):
         lines.append(f"💡 {hero['tip']}")
+    if hero.get("analysis"):
+        lines.append("🧠 Часть билда собрана по анализу механик, готового гайда на героя пока нет.")
     return "\n".join(lines)
 
 

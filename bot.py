@@ -186,7 +186,8 @@ HELP_TEXT = f"""Я {config.BOT_DISPLAY_NAME}. Что умею:
 /h — эта справка
 
 Всё это можно и словами: «эдик, сделай демотиватор», «эдик, демотиватор с подписью жизнь/боль»,
-«эдик, дуэль @user1 @user2», «эдик, статистика», «эдик, покажи билды», «эдик, билд на Снэпфаера».
+«эдик, дуэль @user1 @user2», «эдик, статистика», «эдик, покажи билды», «эдик, билд на Снэпфаера»,
+«эдик, экспериментальный билд на Марси», «эдик, помоги, наролилось: Марси, Tempest Wraps, Springstep Boots».
 Можно кинуть фото с подписью «эдик, сделай демотиватор» — сделаю из него.
 
 Ещё: напиши «{config.BOT_NAMES[0] if config.BOT_NAMES else 'бот'}, ...» или ответь на моё сообщение — поболтаем.
@@ -209,7 +210,7 @@ async def cmd_stats(message: Message) -> None:
 @dp.message(Command("weather", "pogoda", "погода"))
 async def cmd_weather(message: Message, command: CommandObject) -> None:
     if scheduler.is_lunch():
-        await answer(message, await texts.lunch_snap())
+        await answer(message, await with_typing(message, texts.lunch_snap(author_name(message), message.text or "")))
         return
     await answer(message, await weather.get_weather_text(command.args))
 
@@ -261,7 +262,7 @@ async def _download_image(file_id: str) -> Image.Image:
 @dp.message(Command("g"))
 async def cmd_generate(message: Message) -> None:
     if scheduler.is_lunch():
-        await answer(message, await texts.lunch_snap())
+        await answer(message, await with_typing(message, texts.lunch_snap(author_name(message), message.text or "")))
         return
     await make_demotivator(message, parse_caption_args(message.text or ""))
 
@@ -433,7 +434,7 @@ async def handle_text(message: Message, text: str) -> None:
     if scheduler.is_lunch():
         if addressed and time.monotonic() - _snap_last.get(chat_id, 0) > SNAP_COOLDOWN:
             _snap_last[chat_id] = time.monotonic()
-            await answer(message, await texts.lunch_snap())
+            await answer(message, await with_typing(message, texts.lunch_snap(name, text)))
         return
 
     # 2. «Эдик, теперь откликайся на джарвис» / «больше не откликайся на джарвис».
@@ -446,6 +447,15 @@ async def handle_text(message: Message, text: str) -> None:
     # 3. Команды словами: «эдик, сделай демотиватор», «эдик, дуэль @a @b», «эдик, статистика»…
     if addressed and await run_text_command(message, text):
         return
+
+    # 3а. «Эдик, экспериментальный билд на Марси» и «эдик, помоги, наролилось: …».
+    if addressed or chatting:
+        if builds.wants_experiment(text):
+            await answer(message, await with_typing(message, texts.experimental_build(builds.find_hero(text))))
+            return
+        if builds.wants_run_help(text) and (builds.find_hero(text) or re.search(r"балаган|забег|сувенир|примочк", text, re.I)):
+            await answer(message, await with_typing(message, texts.run_help(builds.find_hero(text), text)))
+            return
 
     # 3б. Билды на «Балаган безумия»: «эдик, собери билд на Снэпфаера».
     if (addressed or chatting) and builds.wants_build(text):

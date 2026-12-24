@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "mode": {
   "ru": "Балаган безумия",
   "en": "Midway of Madness"
  },
- "notes": "Русские названия сувениров в источниках не приводятся (поле ru пустое). items[].name — внутренние имена OpenDota (/api/constants/items). Подробные сборки есть только у героев с отдельными гайдами esports.ru; у остальных — тир и рейтинг сувениров из тир-листа.",
+ "notes": "items[].name — внутренние имена OpenDota (/api/constants/items). Поле analysis у героя — список разделов, собранных по анализу механик Dota 2 (готового гайда нет); остальное — из гайдов и тир-листов, см. sources.",
  "tips": [
   "Кооператив на 4 игрока: 3 этажа, 15 этапов (9 арен, 3 босса, 2 аттракциона). У каждого героя 3 жизни, а если затянуть арену — придёт Рошан.",
   "Сувенир берут в самом начале (обычно около 4000 зол.), а после 4-го и 9-го раунда у Помятыша ищут к нему редкую или легендарную примочку. Если подходящей нет — берут запасной сувенир.",
@@ -104,7 +104,8 @@
      "date": "2026-12-20",
      "what": "тир-лист и рейтинг сувениров"
     }
-   ]
+   ],
+   "edik": "Легионка копит урон как я долги за автосалон: чем дольше живёт, тем страшнее всем вокруг."
   },
   {
    "name": "snapfire",
@@ -193,7 +194,8 @@
      "date": "2026-12-20",
      "what": "тир-лист и рейтинг сувениров"
     }
-   ]
+   ],
+   "edik": "Бабка с дробовиком и ящерицей — моя тёща, только полезнее и стреляет реже мимо."
   },
   {
    "name": "marci",
@@ -204,12 +206,27 @@
     {
      "ru": "",
      "en": "Tempest Wraps",
-     "note": "рейтинг S"
+     "note": "основной, 4000 зол., брать в начале: Unleash с 1 уровня, +1 макс. уровень"
+    },
+    {
+     "ru": "",
+     "en": "Aziyog Scythe",
+     "note": "альтернатива, 4400 зол., массовый физ. урон"
     },
     {
      "ru": "",
      "en": "Springstep Boots",
-     "note": "рейтинг A"
+     "note": "альтернатива, 4000 зол., доп. серия Fury, продление Unleash"
+    },
+    {
+     "ru": "",
+     "en": "Flightless Tachi",
+     "note": "альтернатива, 3600 зол., кровотечение против боссов"
+    },
+    {
+     "ru": "",
+     "en": "Royal Escort Sash",
+     "note": "альтернатива, 4000 зол., Bodyguard-аура с барьером"
     }
    ],
    "souvenirs_rated": [
@@ -230,17 +247,71 @@
      "rating": "C"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "Высокий темп, мобильность и снижение перезарядок.",
+   "items": [
+    {
+     "name": "berserkers_sabatons",
+     "en": "Sabatons of Mordiggian"
+    },
+    {
+     "name": "greater_crit",
+     "en": "Daedalus"
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter"
+    },
+    {
+     "name": "satanic",
+     "en": "Satanic"
+    },
+    {
+     "name": "echo_sabre",
+     "en": "Echo Sabre"
+    },
+    {
+     "name": "sange_and_yasha",
+     "en": "Sange and Yasha"
+    },
+    {
+     "name": "penta_edged_sword",
+     "en": "Penta-Edged Sword"
+    },
+    {
+     "name": "",
+     "en": "Slippers of the Abyss"
+    },
+    {
+     "name": "paladin_sword",
+     "en": "Paladin Sword"
+    },
+    {
+     "name": "elven_tunic",
+     "en": "Elven Tunic"
+    }
+   ],
+   "augments": [
+    "Unleash: ударов в серии +1…+4 (приоритет)",
+    "Unleash: длительность +1…+4 (приоритет)",
+    "Bodyguard: бонус к урону атаки +9…+18% (приоритет)",
+    "Bodyguard: вампиризм +9…+18% (приоритет)",
+    "Unleash: урон импульса +50…+125 (доп.)",
+    "Bodyguard: длительность +1.5…+3 (доп.)"
+   ],
+   "upgrades": [
+    "Атака 12/18",
+    "Лавка 12/18",
+    "Скидки 8/18",
+    "Везение 18/18"
+   ],
+   "tip": "Bodyguard в приоритете, затем Rebound, Unleash при каждой возможности, Dispose — 1 очко. Unleash — главный урон, Rebound — для входа и зачистки групп; Slippers of the Abyss — альтернатива Sabatons.",
    "sources": [
     {
-     "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "url": "https://esports.ru/dota-2/guides/gayd-na-marci-v-balagane-bezumiya-dota-2/",
+     "date": "2026-12-21",
+     "what": "гайд"
     }
-   ]
+   ],
+   "edik": "Марси молчит и пиздит всех руками. Вот это я понимаю переговоры, учитесь, менеджеры."
   },
   {
    "name": "kez",
@@ -251,12 +322,22 @@
     {
      "ru": "",
      "en": "Adept's Talon",
-     "note": "рейтинг S"
+     "note": "основной, ~4000 зол., брать в начале — лучший рейтинг у героя (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Kraw's Old Faithful",
-     "note": "рейтинг A"
+     "note": "запасной, ~4000 зол. — второй по рейтингу, если основной не выпал (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Resonant Uchigatana",
+     "note": "тир-лист: A"
+    },
+    {
+     "ru": "",
+     "en": "Shadowhawk's Charm",
+     "note": "тир-лист: A"
     }
    ],
    "souvenirs_rated": [
@@ -277,16 +358,83 @@
      "rating": "A"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "Надёжный ближник с парированием и вампиризмом.",
+   "items": [
+    {
+     "name": "power_treads",
+     "en": "Power Treads",
+     "analysis": true
+    },
+    {
+     "name": "bfury",
+     "en": "Battle Fury",
+     "analysis": true
+    },
+    {
+     "name": "desolator",
+     "en": "Desolator",
+     "analysis": true
+    },
+    {
+     "name": "greater_crit",
+     "en": "Daedalus",
+     "analysis": true
+    },
+    {
+     "name": "satanic",
+     "en": "Satanic",
+     "analysis": true
+    },
+    {
+     "name": "butterfly",
+     "en": "Butterfly",
+     "analysis": true
+    },
+    {
+     "name": "paladin_sword",
+     "en": "Paladin Sword",
+     "analysis": true
+    },
+    {
+     "name": "penta_edged_sword",
+     "en": "Penta-Edged Sword",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Adept's Talon: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Echo Slash: урон и перезарядка (приоритет 1)",
+    "Raptor Dance: число ударов и урон (приоритет 2)",
+    "Kazurai Katana: сила кровотечения (приоритет 3)",
+    "Falcon Rush: длительность и скорость атаки (приоритет 4)",
+    "Реликвии: Paladin Sword, Penta-Edged Sword"
+   ],
+   "upgrades": [
+    "Атака 12/18",
+    "Заклинания 2/20",
+    "Лавка 12/18",
+    "Скидки 6/18",
+    "Везение 18/18"
+   ],
+   "tip": "Играй в дисциплине катаны: Echo Slash по пачкам, Raptor Dance на капитанов и боссов. Battle Fury и Daedalus дают зачистку волн сплешем.",
    "sources": [
     {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
+   ],
+   "edik": "Кез — птица с ножами. Я тоже летаю, но без ножей, у меня для этого кислотная сперма.",
+   "analysis": [
+    "souvenirs",
+    "items",
+    "augments",
+    "upgrades",
+    "tip"
    ]
   },
   {
@@ -298,12 +446,22 @@
     {
      "ru": "",
      "en": "False Prophet's Manuscripts",
-     "note": "рейтинг S"
+     "note": "основной, ~4000 зол., брать в начале — лучший рейтинг у героя (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Fatespinner's Threads",
-     "note": "рейтинг A"
+     "note": "запасной, ~4000 зол. — второй по рейтингу, если основной не выпал (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Flameweaver's Spark",
+     "note": "тир-лист: A"
+    },
+    {
+     "ru": "",
+     "en": "Wheel of Fortune",
+     "note": "тир-лист: B"
     }
    ],
    "souvenirs_rated": [
@@ -324,16 +482,83 @@
      "rating": "B, случайный эффект"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "После False Promise даёт команде урон и скорость; хорош против магических атак.",
+   "items": [
+    {
+     "name": "guardian_greaves",
+     "en": "Guardian Greaves",
+     "analysis": true
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core",
+     "analysis": true
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter",
+     "analysis": true
+    },
+    {
+     "name": "aether_lens",
+     "en": "Aether Lens",
+     "analysis": true
+    },
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange",
+     "analysis": true
+    },
+    {
+     "name": "refresher",
+     "en": "Refresher Orb",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    },
+    {
+     "name": "timeless_relic",
+     "en": "Timeless Relic",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "False Prophet's Manuscripts: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Purifying Flames: урон (приоритет 1)",
+    "Purifying Flames: перезарядка / расход маны (приоритет 2)",
+    "Fortune's End: урон и радиус (приоритет 3)",
+    "Rain of Destiny: урон и радиус (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Timeless Relic"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Спамь Purifying Flames по врагам, а по союзникам — вместе с False Promise, чтобы сжечь урон в лечение. Держись за танком: свой урон у Oracle небольшой без Spell Prism.",
    "sources": [
     {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
+   ],
+   "edik": "Оракл предсказывает будущее, а будущее у тебя одно: сдохнешь на третьем этаже, хуйло.",
+   "analysis": [
+    "souvenirs",
+    "items",
+    "augments",
+    "upgrades",
+    "tip"
    ]
   },
   {
@@ -421,7 +646,8 @@
      "date": "2026-12-20",
      "what": "тир-лист и рейтинг сувениров"
     }
-   ]
+   ],
+   "edik": "Виндранка стреляет быстрее, чем я в 2012-м продавал Камри без документов."
   },
   {
    "name": "dazzle",
@@ -432,12 +658,22 @@
     {
      "ru": "",
      "en": "Hexbloom Orchid",
-     "note": "рейтинг S"
+     "note": "основной, ~4000 зол., брать в начале — лучший рейтинг у героя (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Dezun Charm",
-     "note": "рейтинг A"
+     "note": "запасной, ~4000 зол. — второй по рейтингу, если основной не выпал (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Gravedigger's Cloak",
+     "note": "тир-лист: A"
+    },
+    {
+     "ru": "",
+     "en": "Nothl Sigil",
+     "note": "тир-лист: B"
     }
    ],
    "souvenirs_rated": [
@@ -458,16 +694,78 @@
      "rating": "B, нужна отдельная сборка"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "Щиты и физ. урон для команды.",
+   "items": [
+    {
+     "name": "guardian_greaves",
+     "en": "Guardian Greaves",
+     "analysis": true
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core",
+     "analysis": true
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter",
+     "analysis": true
+    },
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange",
+     "analysis": true
+    },
+    {
+     "name": "shivas_guard",
+     "en": "Shiva's Guard",
+     "analysis": true
+    },
+    {
+     "name": "refresher",
+     "en": "Refresher Orb",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Hexbloom Orchid: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Shadow Wave: урон и число целей (приоритет 1)",
+    "Shadow Wave: перезарядка / расход маны (приоритет 2)",
+    "Poison Touch: число целей и урон (приоритет 3)",
+    "Shallow Grave: перезарядка (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Elven Tunic"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Shadow Wave — и лечение, и урон по пачке вокруг союзников: качай её первой и кидай по кулдауну. Shallow Grave держи на того, кто ловит урон от боссов.",
    "sources": [
     {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
+   ],
+   "edik": "Даззл не даёт умереть никому. Где ты был, сука, когда мне на хмуром было плохо?",
+   "analysis": [
+    "souvenirs",
+    "items",
+    "augments",
+    "upgrades",
+    "tip"
    ]
   },
   {
@@ -479,12 +777,7 @@
     {
      "ru": "",
      "en": "Colosseum",
-     "note": "рейтинг S"
-    },
-    {
-     "ru": "",
-     "en": "Boomstick",
-     "note": "рейтинг A"
+     "note": "основной, 4000 зол., брать в начале: доп. стены Arena of Blood, эффекты стен складываются"
     }
    ],
    "souvenirs_rated": [
@@ -505,17 +798,66 @@
      "rating": "B"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "Контроль плюс урон, хорош в физ. сборке.",
+   "items": [
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter"
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core"
+    },
+    {
+     "name": "berserkers_sabatons",
+     "en": "Sabatons of Mordiggian"
+    },
+    {
+     "name": "ristuls_devotion",
+     "en": "Ristul's Devotion"
+    },
+    {
+     "name": "wind_waker",
+     "en": "Wind Waker"
+    },
+    {
+     "name": "sange_and_yasha",
+     "en": "Sange and Yasha"
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism"
+    },
+    {
+     "name": "force_field",
+     "en": "Arcanist's Armor"
+    },
+    {
+     "name": "",
+     "en": "Treads of Ermacor"
+    }
+   ],
+   "augments": [
+    "Colosseum: +1 стена (легендарная, приоритет 1)",
+    "Colosseum: длительность +1/+2 сек (если нет стены)",
+    "Arena of Blood: лечение союзников +40…+100 (приоритет)",
+    "Arena of Blood: перезарядка −8…−20%",
+    "Arena of Blood: урон копий +80…+200"
+   ],
+   "upgrades": [
+    "Заклинания 12/20",
+    "Лавка 12/18",
+    "Скидки 8/18",
+    "Везение 18/18"
+   ],
+   "tip": "Макс God's Rebuke первым, затем Spear of Mars, Arena of Blood при каждой возможности, Bulwark последним. Арена — безопасная зона для лечения команды на боссах; Aghanim's Scepter восстанавливает HP/ману союзникам за убийства капитанов в арене.",
    "sources": [
     {
-     "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "url": "https://esports.ru/dota-2/guides/gayd-na-mars-cherez-arenu-v-balagane-bezumiya-dota-2/",
+     "date": "2026-12-21",
+     "what": "гайд"
     }
-   ]
+   ],
+   "edik": "Марс ставит арену и запирает всех внутри. Как мой автосалон в день скидок, только честнее."
   },
   {
    "name": "hoodwink",
@@ -526,12 +868,22 @@
     {
      "ru": "",
      "en": "Seed Repeater",
-     "note": "рейтинг S"
+     "note": "основной, 4000 зол., брать в начале: 24% шанс Acorn Shot при атаке"
     },
     {
      "ru": "",
      "en": "Conifer Caltrops",
-     "note": "рейтинг A"
+     "note": "4000 зол., Scurry сажает деревья, стреляющие Acorn Shot"
+    },
+    {
+     "ru": "",
+     "en": "Yurnero's Katana",
+     "note": "3600 зол., доп. вариант"
+    },
+    {
+     "ru": "",
+     "en": "Side Gunner",
+     "note": "5200 зол., доп. вариант"
     }
    ],
    "souvenirs_rated": [
@@ -552,17 +904,70 @@
      "rating": "C"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "Высокий урон за счёт отскоков, лучшая связка — Seed Repeater.",
+   "items": [
+    {
+     "name": "power_treads",
+     "en": "Power Treads"
+    },
+    {
+     "name": "mjollnir",
+     "en": "Mjollnir"
+    },
+    {
+     "name": "greater_crit",
+     "en": "Daedalus"
+    },
+    {
+     "name": "hydras_breath",
+     "en": "Hydra's Breath"
+    },
+    {
+     "name": "butterfly",
+     "en": "Butterfly"
+    },
+    {
+     "name": "desolator",
+     "en": "Desolator"
+    },
+    {
+     "name": "",
+     "en": "Treads of Ermacor"
+    },
+    {
+     "name": "ballista",
+     "en": "Ballista"
+    },
+    {
+     "name": "",
+     "en": "Watcher's Gaze"
+    }
+   ],
+   "augments": [
+    "Seed Repeater: шанс срабатывания +9%/+12% (после 4 и 9 раунда)",
+    "Acorn Shot: отскоки +1…+4 (приоритет 1)",
+    "Acorn Shot: базовый урон +60…+150 / доля урона атаки +5…+20% (приоритет 2)",
+    "Acorn Shot: перезарядка −8…−20% / расход маны −4…−10% (приоритет 3)"
+   ],
+   "upgrades": [
+    "Атака 18/18",
+    "Мощь 10/18",
+    "Везение 10/18",
+    "Скидки 6/18"
+   ],
+   "tip": "Макс Acorn Shot первым, затем Scurry, Bushwhack последним; Sharpshooter на 6/12/18 — им бить капитанов и боссов. Treads of Ermacor, Ballista и Watcher's Gaze — рекомендуемые реликвии.",
    "sources": [
     {
-     "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "url": "https://esports.ru/dota-2/guides/gayd-na-hoodwink-v-balagane-bezumiya-dota-2/",
+     "date": "2026-12-17",
+     "what": "гайд (в тексте прокачка указана иначе, взяты счётчики со страницы, 44/80)"
+    },
+    {
+     "url": "https://cyber.sports.ru/dota2/blogs/3677255.html",
+     "date": "2026-12-10",
+     "what": "блог «Лучшие герои для Балагана безумия» (сборки кратко)"
     }
-   ]
+   ],
+   "edik": "Белка с арбалетом. Двенадцать лет на героине — и я такого не видел, а я видел всё."
   },
   {
    "name": "troll_warlord",
@@ -651,7 +1056,8 @@
      "date": "2026-12-20",
      "what": "тир-лист и рейтинг сувениров"
     }
-   ]
+   ],
+   "edik": "Тролль бьёт так быстро, что даже Корж не успел бы допеть припев."
   },
   {
    "name": "shredder",
@@ -662,12 +1068,22 @@
     {
      "ru": "",
      "en": "Warped Saw",
-     "note": "рейтинг S"
+     "note": "основной, ~4000 зол., брать в начале — лучший рейтинг у героя (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Barbed Plate",
-     "note": "рейтинг A"
+     "note": "запасной, ~4000 зол. — второй по рейтингу, если основной не выпал (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Whirlwind Rig",
+     "note": "тир-лист: A"
+    },
+    {
+     "ru": "",
+     "en": "Lifeline Chain",
+     "note": "тир-лист: B"
     }
    ],
    "souvenirs_rated": [
@@ -688,16 +1104,87 @@
      "rating": "B"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "Стабильный урон по площади, сборка «танк в урон».",
+   "items": [
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange",
+     "analysis": true
+    },
+    {
+     "name": "bloodstone",
+     "en": "Bloodstone",
+     "analysis": true
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter",
+     "analysis": true
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core",
+     "analysis": true
+    },
+    {
+     "name": "shivas_guard",
+     "en": "Shiva's Guard",
+     "analysis": true
+    },
+    {
+     "name": "heart",
+     "en": "Heart of Tarrasque",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    },
+    {
+     "name": "elven_tunic",
+     "en": "Elven Tunic",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Warped Saw: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Chakram: урон в секунду и радиус (приоритет 1)",
+    "Chakram: расход маны (приоритет 2)",
+    "Whirling Death: урон и перезарядка (приоритет 3)",
+    "Reactive Armor: максимум зарядов (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Elven Tunic"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "В сочетаниях советуют брать с Chakram (cyber.sports.ru); сборки предметов в источниках нет.",
    "sources": [
     {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "https://cyber.sports.ru/dota2/blogs/3677255.html",
+     "date": "2026-12-10",
+     "what": "блог «Лучшие герои для Балагана безумия» (сборки кратко)"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
+   ],
+   "edik": "Тимбер пилит всё живое, как я пилю бюджет на ремонт салона: со свистом и в никуда.",
+   "analysis": [
+    "souvenirs",
+    "items",
+    "augments",
+    "upgrades"
    ]
   },
   {
@@ -708,13 +1195,23 @@
    "souvenirs": [
     {
      "ru": "",
+     "en": "Stomping Metronome",
+     "note": "стартовый (cyber.sports.ru)"
+    },
+    {
+     "ru": "",
      "en": "Swan Song Score",
-     "note": "рейтинг S"
+     "note": "тир-лист: S"
     },
     {
      "ru": "",
      "en": "Bottomless Gullet",
-     "note": "рейтинг A"
+     "note": "тир-лист: A"
+    },
+    {
+     "ru": "",
+     "en": "Frogling Flippers",
+     "note": "тир-лист: A"
     }
    ],
    "souvenirs_rated": [
@@ -735,17 +1232,80 @@
      "rating": "B"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "Растёт по статам и живучий; тир-лист советует открыть его первым (100 шестерёнок).",
+   "items": [
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core"
+    },
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange"
+    },
+    {
+     "name": "ristuls_devotion",
+     "en": "Ristul's Devotion"
+    },
+    {
+     "name": "guardian_greaves",
+     "en": "Guardian Greaves",
+     "analysis": true
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter",
+     "analysis": true
+    },
+    {
+     "name": "refresher",
+     "en": "Refresher Orb",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Stomping Metronome: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Frogstomp: урон и число прыжков (приоритет 1)",
+    "Frogstomp: перезарядка / расход маны (приоритет 2)",
+    "Catchy Lick: перезарядка и сила лечения (приоритет 3)",
+    "Amphibian Rhapsody: длительность и радиус песен (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Elven Tunic"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Сборка через Frogstomp: макс Catchy Lick первым, 1 очко в Croak of Genius рано. Лучший саппорт режима, хорошо сочетается с Lina и Dark Seer.",
    "sources": [
     {
+     "url": "https://cyber.sports.ru/dota2/blogs/3677255.html",
+     "date": "2026-12-10",
+     "what": "блог «Лучшие герои для Балагана безумия» (сборки кратко)"
+    },
+    {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
-   ]
+   ],
+   "edik": "Ларго — жаба с колонками. Наконец-то в доте появился кто-то с моим музыкальным вкусом.",
+   "analysis": [
+    "items",
+    "augments",
+    "upgrades"
+   ],
+   "analysis_note": "items: первые 3 из источника, 4 добавлено по анализу (помечены analysis: true)"
   },
   {
    "name": "arc_warden",
@@ -756,12 +1316,22 @@
     {
      "ru": "",
      "en": "Blastfire Wraith",
-     "note": "рейтинг S"
+     "note": "основной, ~4000 зол., брать в начале — лучший рейтинг у героя (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Double Bubble",
-     "note": "рейтинг S"
+     "note": "запасной, ~4000 зол. — второй по рейтингу, если основной не выпал (тир-лист: S)"
+    },
+    {
+     "ru": "",
+     "en": "Attunement Core",
+     "note": "тир-лист: A"
+    },
+    {
+     "ru": "",
+     "en": "Flux Capacitor",
+     "note": "тир-лист: C"
     }
    ],
    "souvenirs_rated": [
@@ -782,16 +1352,82 @@
      "rating": "C"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "travel_boots",
+     "en": "Boots of Travel",
+     "analysis": true
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core",
+     "analysis": true
+    },
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange",
+     "analysis": true
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter",
+     "analysis": true
+    },
+    {
+     "name": "bloodstone",
+     "en": "Bloodstone",
+     "analysis": true
+    },
+    {
+     "name": "refresher",
+     "en": "Refresher Orb",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    },
+    {
+     "name": "timeless_relic",
+     "en": "Timeless Relic",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Blastfire Wraith: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Spark Wraith: урон (приоритет 1)",
+    "Spark Wraith: перезарядка / число призраков (приоритет 2)",
+    "Tempest Double: длительность и перезарядка (приоритет 3)",
+    "Flux: урон (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Timeless Relic"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Double Bubble особенно полезен на боссах.",
    "sources": [
     {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
+   ],
+   "edik": "Арк Варден в двух экземплярах. Одного тебя мало, двух уже невыносимо.",
+   "analysis": [
+    "souvenirs",
+    "items",
+    "augments",
+    "upgrades"
    ]
   },
   {
@@ -802,13 +1438,23 @@
    "souvenirs": [
     {
      "ru": "",
+     "en": "Flak Bombs",
+     "note": "стартовый в сборке через Headshot (Спорт-Экспресс)"
+    },
+    {
+     "ru": "",
      "en": "Training Scope",
-     "note": "рейтинг S"
+     "note": "сборка через Assassinate: ульта с 1 уровня, бонусы за капитанов"
     },
     {
      "ru": "",
      "en": "Drum Magazine",
-     "note": "рейтинг A"
+     "note": "сборка через Hydra's Breath"
+    },
+    {
+     "ru": "",
+     "en": "Sawed-off Barrel",
+     "note": "сборка через Hydra's Breath; усилен 17.12"
     }
    ],
    "souvenirs_rated": [
@@ -829,17 +1475,74 @@
      "rating": "B"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "greater_crit",
+     "en": "Daedalus"
+    },
+    {
+     "name": "hydras_breath",
+     "en": "Hydra's Breath"
+    },
+    {
+     "name": "satanic",
+     "en": "Satanic"
+    },
+    {
+     "name": "",
+     "en": "Treads of Ermacor"
+    },
+    {
+     "name": "ballista",
+     "en": "Ballista"
+    },
+    {
+     "name": "mjollnir",
+     "en": "Mjollnir"
+    },
+    {
+     "name": "butterfly",
+     "en": "Butterfly"
+    }
+   ],
+   "augments": [
+    "Flak Bombs / Headshot: урон и шанс срабатывания Headshot (приоритет)",
+    "Take Aim: дальность и скорость атаки (приоритет 2)",
+    "Shrapnel: урон и число зарядов (приоритет 3)",
+    "Assassinate: урон / перезарядка — только в сборке через Training Scope (приоритет 4)",
+    "Реликвии: Treads of Ermacor, Ballista, Watcher's Gaze"
+   ],
+   "upgrades": [
+    "Атака 12/18",
+    "Заклинания 2/20",
+    "Лавка 12/18",
+    "Скидки 6/18",
+    "Везение 18/18"
+   ],
+   "tip": "Через автоатаки: Headshot и Take Aim первыми, затем Shrapnel. Альтернатива — Training Scope с Aghanim's Scepter: каждый капитан, убитый Assassinate, даёт +3 ловкости и +50 урона ульты до конца забега.",
    "sources": [
     {
-     "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
+     "url": "https://www.sport-express.ru/cybersport/dota2/reviews/balagan-bezumiya-v-dota-2-gayd-bildy-geroi-sborki-relikvii-i-primochki-2488190/",
      "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "what": "обзор-гайд Спорт-Экспресс"
+    },
+    {
+     "url": "https://cyber.sports.ru/dota2/blogs/3677255.html",
+     "date": "2026-12-10",
+     "what": "блог «Лучшие герои для Балагана безумия» (сборки кратко)"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
-   ]
+   ],
+   "edik": "Снайпер сидит в кустах и стреляет издалека. Короче, мой бывший поставщик.",
+   "analysis": [
+    "augments",
+    "upgrades"
+   ],
+   "analysis_note": "augments: 1 строк(и) из источника, остальные по анализу"
   },
   {
    "name": "gyrocopter",
@@ -931,7 +1634,8 @@
      "date": "2026-12-20",
      "what": "тир-лист и рейтинг сувениров"
     }
-   ]
+   ],
+   "edik": "Гирокоптер летает и всё ракетами засыпает. Я тоже летаю, но мне вертолёт не нужен, лох."
   },
   {
    "name": "kunkka",
@@ -1017,7 +1721,8 @@
      "date": "2026-12-20",
      "what": "тир-лист и рейтинг сувениров"
     }
-   ]
+   ],
+   "edik": "Адмирал пьёт ром и кидает корабли. Уважаю: у меня в салоне тоже всё через жопу и с бодуна."
   },
   {
    "name": "muerta",
@@ -1028,12 +1733,12 @@
     {
      "ru": "",
      "en": "Veilwalker's Shroud",
-     "note": "рейтинг S"
+     "note": "Pierce the Veil с 1 уровня (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Deadeye Flintlocks",
-     "note": "рейтинг A"
+     "note": "рикошеты Gunslinger, нужен Dead Shot (тир-лист: A)"
     }
    ],
    "souvenirs_rated": [
@@ -1054,17 +1759,84 @@
      "rating": "B"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "mjollnir",
+     "en": "Mjollnir"
+    },
+    {
+     "name": "hydras_breath",
+     "en": "Hydra's Breath"
+    },
+    {
+     "name": "devastator",
+     "en": "Parasma"
+    },
+    {
+     "name": "greater_crit",
+     "en": "Daedalus"
+    },
+    {
+     "name": "satanic",
+     "en": "Satanic",
+     "analysis": true
+    },
+    {
+     "name": "butterfly",
+     "en": "Butterfly",
+     "analysis": true
+    },
+    {
+     "name": "ballista",
+     "en": "Ballista",
+     "analysis": true
+    },
+    {
+     "name": "paladin_sword",
+     "en": "Paladin Sword",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Veilwalker's Shroud: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Gunslinger: шанс двойного выстрела (приоритет 1)",
+    "Dead Shot: число зарядов / рикошетов, перезарядка (приоритет 2)",
+    "Pierce the Veil: длительность и перезарядка (приоритет 3)",
+    "The Calling: урон и число призраков (приоритет 4)",
+    "Реликвии: Ballista, Paladin Sword, Treads of Ermacor"
+   ],
+   "upgrades": [
+    "Атака 12/18",
+    "Заклинания 2/20",
+    "Лавка 12/18",
+    "Скидки 6/18",
+    "Везение 18/18"
+   ],
+   "tip": "Dead Shot рано, затем Gunslinger. Также рассматривать сувениры Gatling Core и Nightsilver Glaive.",
    "sources": [
     {
+     "url": "https://cyber.sports.ru/dota2/blogs/3677255.html",
+     "date": "2026-12-10",
+     "what": "блог «Лучшие герои для Балагана безумия» (сборки кратко)"
+    },
+    {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
-   ]
+   ],
+   "edik": "Муэрта стреляет в мёртвых. Наконец-то герой для нашего чата, тут все мёртвые внутри.",
+   "analysis": [
+    "items",
+    "augments",
+    "upgrades"
+   ],
+   "analysis_note": "items: первые 4 из источника, 4 добавлено по анализу (помечены analysis: true)"
   },
   {
    "name": "mirana",
@@ -1075,12 +1847,22 @@
     {
      "ru": "",
      "en": "Sunburst Quiver",
-     "note": "рейтинг S"
+     "note": "основной, ~4000 зол., брать в начале — лучший рейтинг у героя (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Starcaller's Sight",
-     "note": "рейтинг A"
+     "note": "запасной, ~4000 зол. — второй по рейтингу, если основной не выпал (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Moonlit Fletching",
+     "note": "тир-лист: B"
+    },
+    {
+     "ru": "",
+     "en": "Moonstrider Saddle",
+     "note": "тир-лист: B"
     }
    ],
    "souvenirs_rated": [
@@ -1101,16 +1883,82 @@
      "rating": "B"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "arcane_boots",
+     "en": "Arcane Boots",
+     "analysis": true
+    },
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange",
+     "analysis": true
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core",
+     "analysis": true
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter",
+     "analysis": true
+    },
+    {
+     "name": "aether_lens",
+     "en": "Aether Lens",
+     "analysis": true
+    },
+    {
+     "name": "bloodstone",
+     "en": "Bloodstone",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Sunburst Quiver: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Starstorm: урон и число метеоров (приоритет 1)",
+    "Starstorm: перезарядка / расход маны (приоритет 2)",
+    "Sacred Arrow: урон и перезарядка (приоритет 3)",
+    "Leap: число зарядов (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Timeless Relic"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "В сочетаниях советуют брать с Solar Flare (cyber.sports.ru).",
    "sources": [
     {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "https://cyber.sports.ru/dota2/blogs/3677255.html",
+     "date": "2026-12-10",
+     "what": "блог «Лучшие герои для Балагана безумия» (сборки кратко)"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
+   ],
+   "edik": "Мирана на кошке, стрелы из луны. Котик, луна, стрелы — продам тебе это за три Лады.",
+   "analysis": [
+    "souvenirs",
+    "items",
+    "augments",
+    "upgrades"
    ]
   },
   {
@@ -1122,12 +1970,22 @@
     {
      "ru": "",
      "en": "Pocket Mirror",
-     "note": "рейтинг S"
+     "note": "основной, ~4000 зол., брать в начале — лучший рейтинг у героя (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Ishkafel's Kaleidoscope",
-     "note": "рейтинг A"
+     "note": "запасной, ~4000 зол. — второй по рейтингу, если основной не выпал (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Damathryx' Belt",
+     "note": "тир-лист: B"
+    },
+    {
+     "ru": "",
+     "en": "Quantum Knuckles",
+     "note": "тир-лист: B"
     }
    ],
    "souvenirs_rated": [
@@ -1148,16 +2006,78 @@
      "rating": "B"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "guardian_greaves",
+     "en": "Guardian Greaves",
+     "analysis": true
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core",
+     "analysis": true
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter",
+     "analysis": true
+    },
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange",
+     "analysis": true
+    },
+    {
+     "name": "shivas_guard",
+     "en": "Shiva's Guard",
+     "analysis": true
+    },
+    {
+     "name": "refresher",
+     "en": "Refresher Orb",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Pocket Mirror: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Ion Shell: урон и радиус (приоритет 1)",
+    "Ion Shell: перезарядка / длительность (приоритет 2)",
+    "Vacuum: радиус и перезарядка (приоритет 3)",
+    "Wall of Replica: длительность и урон иллюзий (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Elven Tunic"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Вешай Ion Shell на танков и призывы союзников по кулдауну, Vacuum стягивает пачку под их AoE. Отлично сочетается с Largo и Lina.",
    "sources": [
     {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
+   ],
+   "edik": "Дарк Сир сгоняет всех в кучу и бьёт током. Типичный корпоратив у меня в автосалоне.",
+   "analysis": [
+    "souvenirs",
+    "items",
+    "augments",
+    "upgrades",
+    "tip"
    ]
   },
   {
@@ -1169,12 +2089,12 @@
     {
      "ru": "",
      "en": "Raging Rotor",
-     "note": "рейтинг S"
+     "note": "ручной Counter Helix за ману (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Bloody Banner",
-     "note": "рейтинг A"
+     "note": "продлевает Berserker's Call (тир-лист: A)"
     }
    ],
    "souvenirs_rated": [
@@ -1195,17 +2115,83 @@
      "rating": "C"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter"
+    },
+    {
+     "name": "ristuls_devotion",
+     "en": "Ristul's Devotion"
+    },
+    {
+     "name": "force_field",
+     "en": "Arcanist's Armor"
+    },
+    {
+     "name": "shivas_guard",
+     "en": "Shiva's Guard"
+    },
+    {
+     "name": "paladin_sword",
+     "en": "Paladin Sword"
+    },
+    {
+     "name": "blade_mail",
+     "en": "Blade Mail",
+     "analysis": true
+    },
+    {
+     "name": "heart",
+     "en": "Heart of Tarrasque",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Raging Rotor: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Counter Helix: радиус и урон, сокращение перезарядки (без значений)",
+    "Berserker's Call: радиус и длительность (приоритет 2)",
+    "Battle Hunger: урон и вампиризм (приоритет 3)",
+    "Culling Blade: порог добивания — против капитанов (приоритет 4)",
+    "Реликвии: Paladin Sword, Giant's Ring, Elven Tunic"
+   ],
+   "upgrades": [
+    "Атака 4/18",
+    "Заклинания 12/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Качать Counter Helix и Berserker's Call; Battle Hunger лечит и даёт вампиризм. Урон идёт от способностей, а не от автоатак.",
    "sources": [
     {
-     "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
+     "url": "https://www.sport-express.ru/cybersport/dota2/reviews/balagan-bezumiya-v-dota-2-gayd-bildy-geroi-sborki-relikvii-i-primochki-2488190/",
      "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "what": "обзор-гайд Спорт-Экспресс"
+    },
+    {
+     "url": "https://cyber.sports.ru/dota2/blogs/3677255.html",
+     "date": "2026-12-10",
+     "what": "блог «Лучшие герои для Балагана безумия» (сборки кратко)"
+    },
+    {
+     "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
-   ]
+   ],
+   "edik": "Акс орёт и все бегут к нему. Я так же делаю, когда привозят новые Камри.",
+   "analysis": [
+    "items",
+    "augments",
+    "upgrades"
+   ],
+   "analysis_note": "items: первые 5 из источника, 2 добавлено по анализу (помечены analysis: true); augments: 1 строк(и) из источника, остальные по анализу"
   },
   {
    "name": "keeper_of_the_light",
@@ -1216,12 +2202,22 @@
     {
      "ru": "",
      "en": "Wizard's Staff",
-     "note": "рейтинг S"
+     "note": "основной, ~4000 зол., брать в начале — лучший рейтинг у героя (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Celestial Saddle",
-     "note": "рейтинг A"
+     "note": "запасной, ~4000 зол. — второй по рейтингу, если основной не выпал (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Prayer Beads",
+     "note": "тир-лист: A"
+    },
+    {
+     "ru": "",
+     "en": "Sanctified Shroud",
+     "note": "тир-лист: B"
     }
    ],
    "souvenirs_rated": [
@@ -1242,16 +2238,83 @@
      "rating": "B"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "travel_boots",
+     "en": "Boots of Travel",
+     "analysis": true
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core",
+     "analysis": true
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter",
+     "analysis": true
+    },
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange",
+     "analysis": true
+    },
+    {
+     "name": "aether_lens",
+     "en": "Aether Lens",
+     "analysis": true
+    },
+    {
+     "name": "refresher",
+     "en": "Refresher Orb",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    },
+    {
+     "name": "timeless_relic",
+     "en": "Timeless Relic",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Wizard's Staff: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Illuminate: урон (приоритет 1)",
+    "Illuminate: перезарядка / время зарядки (приоритет 2)",
+    "Blinding Light: урон и радиус (приоритет 3)",
+    "Chakra Magic: перезарядка (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Timeless Relic"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Главный урон — Illuminate по линии волны; в Spirit Form он ещё и пускается на ходу. Chakra Magic отдавай союзникам-кастерам.",
    "sources": [
     {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
+   ],
+   "edik": "Дед с фонарём светит на всех. Раньше я тоже от света шарахался, сейчас в завязке.",
+   "analysis": [
+    "souvenirs",
+    "items",
+    "augments",
+    "upgrades",
+    "tip"
    ]
   },
   {
@@ -1262,13 +2325,28 @@
    "souvenirs": [
     {
      "ru": "",
-     "en": "Serpent Locket",
-     "note": "рейтинг S"
+     "en": "Spiteblood Gland",
+     "note": "сборка через Noxious Plague: ульта с 1 уровня"
+    },
+    {
+     "ru": "",
+     "en": "Nesting Urn",
+     "note": "сборка через варды: варды сливаются в один"
     },
     {
      "ru": "",
      "en": "Miasma Fang",
-     "note": "рейтинг A"
+     "note": "доп. к сборке через варды"
+    },
+    {
+     "ru": "",
+     "en": "Snakekiss",
+     "note": "доп. сувенир"
+    },
+    {
+     "ru": "",
+     "en": "Serpent Locket",
+     "note": "саппорт-вариант (тир-лист: S)"
     }
    ],
    "souvenirs_rated": [
@@ -1289,17 +2367,85 @@
      "rating": "B"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter"
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core"
+    },
+    {
+     "name": "bloodstone",
+     "en": "Bloodstone"
+    },
+    {
+     "name": "shivas_guard",
+     "en": "Shiva's Guard",
+     "analysis": true
+    },
+    {
+     "name": "refresher",
+     "en": "Refresher Orb",
+     "analysis": true
+    },
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    },
+    {
+     "name": "timeless_relic",
+     "en": "Timeless Relic",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Spiteblood Gland: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Noxious Plague: урон и радиус (приоритет 1)",
+    "Noxious Plague: перезарядка / расход маны (приоритет 2)",
+    "Venomous Gale: урон и перезарядка (приоритет 3)",
+    "Plague Ward: число и урон вардов — только в сборке через Nesting Urn (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Timeless Relic"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Предметы указаны для сборки через Noxious Plague. В сборке через Nesting Urn ставьте варды вплотную друг к другу.",
    "sources": [
     {
+     "url": "https://cyber.sports.ru/dota2/blogs/3677255.html",
+     "date": "2026-12-10",
+     "what": "блог «Лучшие герои для Балагана безумия» (сборки кратко)"
+    },
+    {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
-   ]
+   ],
+   "edik": "Веник травит всё вокруг. Как мой одеколон из девяностых, только от этого хоть волны дохнут.",
+   "analysis": [
+    "items",
+    "augments",
+    "upgrades"
+   ],
+   "analysis_note": "items: первые 3 из источника, 5 добавлено по анализу (помечены analysis: true)"
   },
   {
    "name": "void_spirit",
@@ -1310,12 +2456,22 @@
     {
      "ru": "",
      "en": "Dimensional Blade",
-     "note": "рейтинг S"
+     "note": "основной, ~4000 зол., брать в начале — лучший рейтинг у героя (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Aether Echoes",
-     "note": "рейтинг A"
+     "note": "запасной, ~4000 зол. — второй по рейтингу, если основной не выпал (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Reverberating Gloves",
+     "note": "тир-лист: B"
+    },
+    {
+     "ru": "",
+     "en": "Rift Aid Kit",
+     "note": "тир-лист: C"
     }
    ],
    "souvenirs_rated": [
@@ -1336,16 +2492,78 @@
      "rating": "C"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "travel_boots",
+     "en": "Boots of Travel",
+     "analysis": true
+    },
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange",
+     "analysis": true
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core",
+     "analysis": true
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter",
+     "analysis": true
+    },
+    {
+     "name": "shivas_guard",
+     "en": "Shiva's Guard",
+     "analysis": true
+    },
+    {
+     "name": "bloodstone",
+     "en": "Bloodstone",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Dimensional Blade: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Resonant Pulse: урон и радиус (приоритет 1)",
+    "Resonant Pulse: перезарядка / расход маны (приоритет 2)",
+    "Astral Step: число зарядов и урон (приоритет 3)",
+    "Aether Remnant: урон (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Penta-Edged Sword"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Магический вариант: врывайся Astral Step в толпу и сразу Resonant Pulse, щит от него держит тебя живым. Dissimilate — для зачистки и ухода.",
    "sources": [
     {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
+   ],
+   "edik": "Войд прыгает туда-сюда, как я между завязкой и развязкой в 2015-м.",
+   "analysis": [
+    "souvenirs",
+    "items",
+    "augments",
+    "upgrades",
+    "tip"
    ]
   },
   {
@@ -1357,12 +2575,22 @@
     {
      "ru": "",
      "en": "Solar Battery",
-     "note": "рейтинг S"
+     "note": "основной, ~4000 зол., брать в начале — лучший рейтинг у героя (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Gleaming Hammer",
-     "note": "рейтинг A"
+     "note": "запасной, ~4000 зол. — второй по рейтингу, если основной не выпал (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Sunward Armor",
+     "note": "тир-лист: A"
+    },
+    {
+     "ru": "",
+     "en": "Pulsar Explosion",
+     "note": "тир-лист: B"
     }
    ],
    "souvenirs_rated": [
@@ -1383,16 +2611,83 @@
      "rating": "B"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "power_treads",
+     "en": "Power Treads",
+     "analysis": true
+    },
+    {
+     "name": "desolator",
+     "en": "Desolator",
+     "analysis": true
+    },
+    {
+     "name": "greater_crit",
+     "en": "Daedalus",
+     "analysis": true
+    },
+    {
+     "name": "echo_sabre",
+     "en": "Echo Sabre",
+     "analysis": true
+    },
+    {
+     "name": "assault",
+     "en": "Assault Cuirass",
+     "analysis": true
+    },
+    {
+     "name": "satanic",
+     "en": "Satanic",
+     "analysis": true
+    },
+    {
+     "name": "paladin_sword",
+     "en": "Paladin Sword",
+     "analysis": true
+    },
+    {
+     "name": "giants_ring",
+     "en": "Giant's Ring",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Solar Battery: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Starbreaker: урон ударов и радиус (приоритет 1)",
+    "Starbreaker: перезарядка (приоритет 2)",
+    "Luminosity: лечение и урон крита (приоритет 3)",
+    "Celestial Hammer: урон и перезарядка (приоритет 4)",
+    "Реликвии: Paladin Sword, Giant's Ring"
+   ],
+   "upgrades": [
+    "Атака 8/18",
+    "Заклинания 8/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Крутись в волне Starbreaker, Luminosity лечит союзников с каждого третьего удара. Solar Guardian выручает союзника, которого задавили.",
    "sources": [
     {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
+   ],
+   "edik": "Даунбрейкер прилетает с молотом с неба. Летать умею и я, но молот — это уже понты.",
+   "analysis": [
+    "souvenirs",
+    "items",
+    "augments",
+    "upgrades",
+    "tip"
    ]
   },
   {
@@ -1404,12 +2699,17 @@
     {
      "ru": "",
      "en": "Splintered Bolt",
-     "note": "рейтинг S"
+     "note": "основной, 4000 зол., брать в начале: Laguna Blade с 1 уровня, +200 урона и 2 доп. разряда"
     },
     {
      "ru": "",
-     "en": "Brightest Core",
-     "note": "рейтинг A"
+     "en": "Aggron's Lucky Tibia",
+     "note": "4400 зол., 25% шанс заклинания без перезарядки"
+    },
+    {
+     "ru": "",
+     "en": "Keen Beacon",
+     "note": "3600 зол., турели каждые 3 каста"
     }
    ],
    "souvenirs_rated": [
@@ -1430,17 +2730,72 @@
      "rating": "A, нужна физ. сборка"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "power_treads",
+     "en": "Power Treads"
+    },
+    {
+     "name": "yasha_and_kaya",
+     "en": "Yasha and Kaya"
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core"
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter"
+    },
+    {
+     "name": "bloodstone",
+     "en": "Bloodstone"
+    },
+    {
+     "name": "devastator",
+     "en": "Parasma"
+    },
+    {
+     "name": "angels_demise",
+     "en": "Khanda"
+    },
+    {
+     "name": "timeless_relic",
+     "en": "Timeless Relic"
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism"
+    }
+   ],
+   "augments": [
+    "Splintered Bolt: +100 урона/+1 разряд или +200 урона/+2 разряда (после 4 и 9 раунда)",
+    "Fiery Soul: заряды +1…+4 (приоритет 1)",
+    "Dragon Slave: урон +60…+150 (приоритет 2)",
+    "Dragon Slave: перезарядка −8…−20% (приоритет 3)",
+    "Laguna Blade: урон +150…+375 (приоритет 4)",
+    "Laguna Blade: перезарядка / расход маны −8…−20% (доп.)"
+   ],
+   "upgrades": [
+    "Заклинания 12/20",
+    "Лавка 12/18",
+    "Скидки 2/18",
+    "Везение 18/18"
+   ],
+   "tip": "Макс Dragon Slave, затем Fiery Soul, Light Strike Array — 1 очко в начале, Laguna Blade при каждой возможности. Сборка заточена на урон по боссам и капитанам и слабее в зачистке волн — нужны союзники с массовым уроном.",
    "sources": [
     {
-     "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
+     "url": "https://esports.ru/dota-2/guides/gayd-na-linu-v-balagane-bezumiya-dota-2/",
+     "date": "2026-12-16",
+     "what": "гайд (в FAQ прокачка расходится с таблицей, взята таблица, 44/80)"
+    },
+    {
+     "url": "https://www.sport-express.ru/cybersport/dota2/reviews/balagan-bezumiya-v-dota-2-gayd-bildy-geroi-sborki-relikvii-i-primochki-2488190/",
      "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "what": "обзор-гайд Спорт-Экспресс"
     }
-   ]
+   ],
+   "edik": "Лина жжёт всё огнём. Кислотой я тоже умею, могу показать, но ты не захочешь."
   },
   {
    "name": "techies",
@@ -1451,12 +2806,22 @@
     {
      "ru": "",
      "en": "Spare Coil",
-     "note": "рейтинг S"
+     "note": "основной, ~4000 зол., брать в начале — лучший рейтинг у героя (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Cluster Charge",
-     "note": "рейтинг A"
+     "note": "запасной, ~4000 зол. — второй по рейтингу, если основной не выпал (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Bombastic Ordnance",
+     "note": "тир-лист: B"
+    },
+    {
+     "ru": "",
+     "en": "Medic Spring",
+     "note": "тир-лист: D"
     }
    ],
    "souvenirs_rated": [
@@ -1477,16 +2842,83 @@
      "rating": "D"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "travel_boots",
+     "en": "Boots of Travel",
+     "analysis": true
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core",
+     "analysis": true
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter",
+     "analysis": true
+    },
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange",
+     "analysis": true
+    },
+    {
+     "name": "aether_lens",
+     "en": "Aether Lens",
+     "analysis": true
+    },
+    {
+     "name": "refresher",
+     "en": "Refresher Orb",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    },
+    {
+     "name": "timeless_relic",
+     "en": "Timeless Relic",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Spare Coil: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Proximity Mines: урон и число зарядов (приоритет 1)",
+    "Proximity Mines: перезарядка (приоритет 2)",
+    "Sticky Bomb: урон и перезарядка (приоритет 3)",
+    "Reactive Tazer: длительность и радиус (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Timeless Relic"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Минируй места, откуда идут волны, до начала раунда, Sticky Bomb кидай по капитанам. От Blast Off! держись подальше, если хватает урона: жизней всего 3.",
    "sources": [
     {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
+   ],
+   "edik": "Техайс минирует всё подряд. Мой автосалон после налоговой выглядел так же.",
+   "analysis": [
+    "souvenirs",
+    "items",
+    "augments",
+    "upgrades",
+    "tip"
    ]
   },
   {
@@ -1498,12 +2930,22 @@
     {
      "ru": "",
      "en": "Engorger's Orb",
-     "note": "рейтинг S"
+     "note": "стартовый (тир-лист: S)"
+    },
+    {
+     "ru": "",
+     "en": "Bloated Bilesac",
+     "note": "стартовый (тир-лист: B)"
     },
     {
      "ru": "",
      "en": "Fertile Wraps",
-     "note": "рейтинг A"
+     "note": "больше призывов (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Curse Whistle",
+     "note": "лечение и вампиризм (тир-лист: B)"
     }
    ],
    "souvenirs_rated": [
@@ -1524,17 +2966,84 @@
      "rating": "B"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "guardian_greaves",
+     "en": "Guardian Greaves",
+     "analysis": true
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core",
+     "analysis": true
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter",
+     "analysis": true
+    },
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange",
+     "analysis": true
+    },
+    {
+     "name": "shivas_guard",
+     "en": "Shiva's Guard",
+     "analysis": true
+    },
+    {
+     "name": "refresher",
+     "en": "Refresher Orb",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Engorger's Orb: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Cosmic Horrors: урон и радиус",
+    "Cosmic Horrors: перезарядка / расход маны (приоритет 2)",
+    "Shriek of Shuggoth: урон и радиус (приоритет 3)",
+    "Eldritch Grasp: урон и длительность (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Timeless Relic"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Стой в центре волны и спамь Cosmic Horrors — все примочки в его урон, радиус и перезарядку. Fertile Wraps как запасной сувенир даёт больше призывов, если нужна зачистка.",
    "sources": [
     {
+     "url": "https://cyber.sports.ru/dota2/blogs/3677255.html",
+     "date": "2026-12-10",
+     "what": "блог «Лучшие герои для Балагана безумия» (сборки кратко)"
+    },
+    {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
-   ]
+   ],
+   "edik": "Бекс и Богг — двое долбоёбов на одного героя. Как вы с другом, когда пытаетесь пройти этаж.",
+   "analysis": [
+    "items",
+    "augments",
+    "upgrades",
+    "tip"
+   ],
+   "analysis_note": "augments: 1 строк(и) из источника, остальные по анализу"
   },
   {
    "name": "ursa",
@@ -1621,7 +3130,8 @@
      "date": "2026-12-20",
      "what": "тир-лист и рейтинг сувениров"
     }
-   ]
+   ],
+   "edik": "Урса бьёт лапами всё сильнее с каждым ударом. Как моя бывшая, только честнее."
   },
   {
    "name": "crystal_maiden",
@@ -1631,13 +3141,28 @@
    "souvenirs": [
     {
      "ru": "",
-     "en": "Miniature Igloo",
-     "note": "рейтинг S"
+     "en": "Gorgon's Gem",
+     "note": "танк-сборка: сила в интеллект, мана в щит"
     },
     {
      "ru": "",
      "en": "Arctic Coat",
-     "note": "рейтинг A"
+     "note": "Freezing Field с 1 уровня (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Miniature Igloo",
+     "note": "тир-лист: S"
+    },
+    {
+     "ru": "",
+     "en": "Chilling Cane",
+     "note": "тир-лист: B"
+    },
+    {
+     "ru": "",
+     "en": "Frosty Locket",
+     "note": "тир-лист: B"
     }
    ],
    "souvenirs_rated": [
@@ -1658,17 +3183,85 @@
      "rating": "B"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter"
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core"
+    },
+    {
+     "name": "bloodstone",
+     "en": "Bloodstone"
+    },
+    {
+     "name": "heart",
+     "en": "Heart of Tarrasque",
+     "analysis": true
+    },
+    {
+     "name": "shivas_guard",
+     "en": "Shiva's Guard",
+     "analysis": true
+    },
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    },
+    {
+     "name": "elven_tunic",
+     "en": "Elven Tunic",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Gorgon's Gem: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Freezing Field: урон и радиус (приоритет 1)",
+    "Freezing Field: перезарядка / расход маны (приоритет 2)",
+    "Crystal Nova: урон и перезарядка (приоритет 3)",
+    "Frostbite: длительность и урон (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Elven Tunic"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Вариант танка через Gorgon's Gem.",
    "sources": [
     {
+     "url": "https://cyber.sports.ru/dota2/blogs/3677255.html",
+     "date": "2026-12-10",
+     "what": "блог «Лучшие герои для Балагана безумия» (сборки кратко)"
+    },
+    {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
-   ]
+   ],
+   "edik": "Кристалка морозит всех нахуй. Включаю её, когда в салоне сломался кондиционер.",
+   "analysis": [
+    "items",
+    "augments",
+    "upgrades"
+   ],
+   "analysis_note": "items: первые 3 из источника, 5 добавлено по анализу (помечены analysis: true)"
   },
   {
    "name": "invoker",
@@ -1679,12 +3272,27 @@
     {
      "ru": "",
      "en": "Gaster's Focusing Lens",
-     "note": "рейтинг S"
+     "note": "основной, ~4000 зол., брать в начале — лучший рейтинг у героя (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Buluphont's Aureal Halo",
-     "note": "рейтинг A"
+     "note": "запасной, ~4000 зол. — второй по рейтингу, если основной не выпал (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Tarak's Triune Orb",
+     "note": "тир-лист: A"
+    },
+    {
+     "ru": "",
+     "en": "Sadron's Fourfold Splinter",
+     "note": "тир-лист: B"
+    },
+    {
+     "ru": "",
+     "en": "Sol Apex Mirror",
+     "note": "тир-лист: D"
     }
    ],
    "souvenirs_rated": [
@@ -1709,16 +3317,83 @@
      "rating": "D"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "travel_boots",
+     "en": "Boots of Travel",
+     "analysis": true
+    },
+    {
+     "name": "octarine_core",
+     "en": "Octarine Core",
+     "analysis": true
+    },
+    {
+     "name": "ultimate_scepter",
+     "en": "Aghanim's Scepter",
+     "analysis": true
+    },
+    {
+     "name": "kaya_and_sange",
+     "en": "Kaya and Sange",
+     "analysis": true
+    },
+    {
+     "name": "refresher",
+     "en": "Refresher Orb",
+     "analysis": true
+    },
+    {
+     "name": "shivas_guard",
+     "en": "Shiva's Guard",
+     "analysis": true
+    },
+    {
+     "name": "spell_prism",
+     "en": "Spell Prism",
+     "analysis": true
+    },
+    {
+     "name": "timeless_relic",
+     "en": "Timeless Relic",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Gaster's Focusing Lens: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Chaos Meteor: урон и длительность (приоритет 1)",
+    "Sun Strike: урон и перезарядка (приоритет 2)",
+    "Forge Spirit: число духов и урон (приоритет 3)",
+    "Cold Snap: длительность (приоритет 4)",
+    "Реликвии: Spell Prism (приоритет), Timeless Relic"
+   ],
+   "upgrades": [
+    "Атака 2/18",
+    "Заклинания 14/20",
+    "Лавка 12/18",
+    "Скидки 4/18",
+    "Везение 18/18"
+   ],
+   "tip": "Качай Exort: Chaos Meteor + Deafening Blast по волнам, Sun Strike по боссам. Forge Spirit держи на кулдауне для доп. урона.",
    "sources": [
     {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
+   ],
+   "edik": "Инвокер жмёт десять кнопок, чтобы кинуть одну хуйню. Я так выбираю трек Коржа в машине.",
+   "analysis": [
+    "souvenirs",
+    "items",
+    "augments",
+    "upgrades",
+    "tip"
    ]
   },
   {
@@ -1730,12 +3405,22 @@
     {
      "ru": "",
      "en": "Planeshifting Gauntlets",
-     "note": "рейтинг S"
+     "note": "основной, ~4000 зол., брать в начале — лучший рейтинг у героя (тир-лист: S)"
     },
     {
      "ru": "",
      "en": "Heavy Dice",
-     "note": "рейтинг A"
+     "note": "запасной, ~4000 зол. — второй по рейтингу, если основной не выпал (тир-лист: A)"
+    },
+    {
+     "ru": "",
+     "en": "Frenzied Whistle",
+     "note": "тир-лист: B"
+    },
+    {
+     "ru": "",
+     "en": "Imperator's Regalia",
+     "note": "тир-лист: B"
     }
    ],
    "souvenirs_rated": [
@@ -1756,17 +3441,102 @@
      "rating": "B"
     }
    ],
-   "items": [],
-   "augments": [],
-   "upgrades": [],
-   "tip": "",
+   "items": [
+    {
+     "name": "power_treads",
+     "en": "Power Treads",
+     "analysis": true
+    },
+    {
+     "name": "echo_sabre",
+     "en": "Echo Sabre",
+     "analysis": true
+    },
+    {
+     "name": "desolator",
+     "en": "Desolator",
+     "analysis": true
+    },
+    {
+     "name": "assault",
+     "en": "Assault Cuirass",
+     "analysis": true
+    },
+    {
+     "name": "satanic",
+     "en": "Satanic",
+     "analysis": true
+    },
+    {
+     "name": "heart",
+     "en": "Heart of Tarrasque",
+     "analysis": true
+    },
+    {
+     "name": "paladin_sword",
+     "en": "Paladin Sword",
+     "analysis": true
+    },
+    {
+     "name": "giants_ring",
+     "en": "Giant's Ring",
+     "analysis": true
+    }
+   ],
+   "augments": [
+    "Planeshifting Gauntlets: примочка на сам сувенир — редкая/легендарная после 4-го и 9-го раунда",
+    "Greater Bash: шанс и урон (приоритет 1)",
+    "Greater Bash: перезарядка (приоритет 2)",
+    "Charge of Darkness: скорость и перезарядка (приоритет 3)",
+    "Nether Strike: урон и перезарядка (приоритет 4)",
+    "Реликвии: Paladin Sword, Giant's Ring, Elven Tunic"
+   ],
+   "upgrades": [
+    "Атака 12/18",
+    "Заклинания 2/20",
+    "Лавка 12/18",
+    "Скидки 6/18",
+    "Везение 18/18"
+   ],
+   "tip": "Урон и контроль идут от Greater Bash, поэтому бей быстро: Echo Sabre и Assault Cuirass. Charge of Darkness вешай на дальних капитанов.",
    "sources": [
     {
      "url": "https://esports.ru/dota-2/articles/tir-list-geroev-balagana-bezumiya-v-dota-2",
-     "date": "2026-12-20",
-     "what": "тир-лист и рейтинг сувениров"
+     "date": "2026-12-08",
+     "what": "тир-лист: оценки сувениров героя"
+    },
+    {
+     "url": "",
+     "date": "2026-12-24",
+     "what": "собрано по анализу механик Dota 2, не из гайда"
     }
+   ],
+   "edik": "Бара разгоняется через всю карту и вмазывается. Это я, когда слышу «распродажа».",
+   "analysis": [
+    "souvenirs",
+    "items",
+    "augments",
+    "upgrades",
+    "tip"
    ]
+  }
+ ],
+ "changelog": [
+  {
+   "date": "2026-12-24",
+   "text": "Полные билды из гайдов на Марси, Марса, Худвинка и Лину."
+  },
+  {
+   "date": "2026-12-24",
+   "text": "Билды на остальных 20 героев — собраны по анализу механик (помечены «по анализу»)."
+  },
+  {
+   "date": "2026-12-24",
+   "text": "Экран героя, подсказки к предметам, комментарии Эдика, эксперименты и помощь по факту."
+  },
+  {
+   "date": "2026-12-23",
+   "text": "Первые 7 полных билдов и тир-лист режима."
   }
  ]
 }

@@ -87,8 +87,12 @@ async def capital_line(country: Country) -> str:
     return f"🏛 {country.name} — столица {country.capital}. {joke}"
 
 
-async def lunch_snap() -> str:
-    # Огрызаемся без нейросети: быстро и не грузим видеокарту, пока «обедаем».
+async def lunch_snap(author: str = "", text: str = "") -> str:
+    """Огрызается во время обеда: нейросеть отвечает на то, что написали; если не вышло — заготовка."""
+    if text:
+        answer = await llm.ask(persona.PROMPT_LUNCH_SNAP.format(author=author or "кто-то", text=text[:300]), max_tokens=120)
+        if answer:
+            return first_sentences(strip_affection(answer), 2)
     return persona.fallback_snap()
 
 
@@ -131,6 +135,53 @@ async def ny_bred(moment: datetime) -> str:
     return text
 
 
+async def experimental_build(hero: dict | None) -> str:
+    """Угарный экспериментальный билд: нейросеть собирает из реальных сувениров и предметов режима."""
+    import random as _random
+
+    hero = hero or _random.choice(builds.load()["heroes"])
+    name = hero.get("ru") or hero["en"]
+    pool = builds.item_pool()
+    _random.shuffle(pool)
+    made = await llm.ask(
+        f"Собери ЭКСПЕРИМЕНТАЛЬНЫЙ угарный билд на {name} для «Балагана безумия» (Dota 2) — не самый сильный, "
+        "а прикольный и абсурдный, но чтобы в теории мог сработать. Бери сувенир и предметы ТОЛЬКО из списков ниже.\n"
+        f"{builds.hero_facts(hero)}\nПредметы режима: {', '.join(pool[:25])}.\n"
+        "Формат: смешное название билда, затем сувенир, 6 предметов, на что качать примочки и в чём угар. "
+        "Мат и стёб, 5–7 строк.",
+        max_tokens=320,
+    )
+    header = f"🧪 Экспериментальный билд на {name} — чисто ради угара, на рейтинг не ставь:\n\n"
+    if made:
+        return header + made
+    souv = _random.choice(hero.get("souvenirs_rated") or [{"en": "что дадут"}])["en"]
+    return header + f"Сувенир: {souv}. Предметы: {', '.join(pool[:6])}. Качай всё в удачу и молись Коржу."
+
+
+async def run_help(hero: dict | None, text: str) -> str:
+    """Помощь по факту: человек пишет, что выпало в начале забега, — Эдик советует, что брать и как играть."""
+    if hero is None:
+        return (
+            "За кого играешь-то? Напиши так: «эдик, помоги, наролилось: Марси, сувениры Tempest Wraps и "
+            "Springstep Boots». Можно ещё примочки и реликвии перечислить."
+        )
+    name = hero.get("ru") or hero["en"]
+    guide = builds.format_build(hero) if builds.has_full_build(hero) else builds.hero_facts(hero)
+    made = await llm.ask(
+        f"Игрок в «Балагане безумия» (Dota 2) играет на {name} и пишет, что ему выпало: «{text[:600]}».\n"
+        f"Что известно о герое и режиме:\n{guide}\n\n"
+        "Скажи по делу: 1) что из выпавшего брать в первую очередь и почему (опирайся на рейтинги и приоритеты выше); "
+        "2) какие предметы собирать дальше; 3) как играть ближайшие раунды. Если чего-то из выпавшего нет в данных — "
+        "честно скажи, что не знаешь эту штуку. Стиль твой, с матом, но совет должен быть полезным. 5–8 предложений.",
+        max_tokens=450,
+    )
+    if made:
+        return f"🆘 {name}, разбор по факту:\n\n{made}"
+    best = sorted(hero.get("souvenirs_rated") or [], key=lambda s: "SABCD".find((s.get("rating") or "D")[0]))
+    hint = f"Из сувениров у {name} лучшие по тир-листу: " + ", ".join(f"{s['en']} ({s['rating'][0]})" for s in best[:3]) if best else ""
+    return f"🆘 {name}: нейросеть приуныла, держи по табличке. {hint}\n\n" + builds.format_build(hero)
+
+
 async def build_reply(hero: dict | None) -> str:
     """Билд на «Балаган безумия»: из гайда, если он есть, иначе собирает нейросеть по известным данным."""
     if hero is None:
@@ -143,7 +194,8 @@ async def build_reply(hero: dict | None) -> str:
             max_tokens=80,
         )
         tail = f"\n\n{first_sentences(comment, 2)}" if comment else ""
-        return builds.format_build(hero) + "\n\nИсточник: гайд esports.ru." + tail
+        source = "собрано по анализу" if hero.get("analysis") else "гайд esports.ru"
+        return builds.format_build(hero) + f"\n\nИсточник: {source}." + tail
     made = await llm.ask(
         "Собери билд для режима «Балаган безумия» (Midway of Madness) в Dota 2. Используй ТОЛЬКО эти данные, "
         "ничего не выдумывай про предметы и примочки, которых тут нет:\n"

@@ -58,8 +58,24 @@ def strip_pet_names(text: str) -> str:
     return re.sub(r"(^|[.!?…]\s+)([а-яёa-z])", lambda m: m.group(1) + m.group(2).upper(), text)
 
 
+# Qwen иногда посреди ответа переключается на китайский — отрезаем всё с этого места.
+_CJK_RE = re.compile(r"[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]")
+
+
+def cut_foreign(text: str) -> str:
+    m = _CJK_RE.search(text)
+    if not m:
+        return text
+    head = text[: m.start()]
+    # Обрезаем до конца последнего целого предложения перед иероглифами.
+    ends = [head.rfind(ch) for ch in ".!?…"]
+    end = max(ends)
+    return head[: end + 1].strip() if end > 0 else head.strip()
+
+
 def _clean(text: str) -> str:
     text = _THINK_RE.sub("", text or "").strip()
+    text = cut_foreign(text)
     text = strip_pet_names(text)
     # Модель иногда подписывается своим именем или берёт ответ в кавычки.
     text = re.sub(rf"^\s*{re.escape(persona.NAME)}\s*[:：]\s*", "", text, flags=re.IGNORECASE)

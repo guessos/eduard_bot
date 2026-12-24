@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120a14">
 <title>Балаган безумия — билды</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -18,7 +19,7 @@
     --muted: #a8939f;
     --S: #ff5a4e; --A: #f2a33a; --B: #e6d35a; --C: #7fb3e8; --D: #9a8ca0;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--text);
     font: 15px/1.45 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
   body {
@@ -29,56 +30,184 @@
     min-height: 100vh;
     padding-bottom: env(safe-area-inset-bottom);
   }
-  header { text-align: center; padding: 22px 16px 8px; }
+  body.locked { overflow: hidden; }
+  button { font: inherit; color: inherit; }
+
+  /* --- Гирлянда --- */
+  .lights { display: flex; justify-content: space-between; padding: 0 6px; height: 22px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(0,0,0,.35), transparent); }
+  .lights::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px;
+    background: #2a1a20; border-radius: 50%; }
+  .lights i { position: relative; width: 9px; height: 13px; margin-top: 6px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: var(--c); box-shadow: 0 0 8px var(--c), 0 0 2px #fff inset; animation: blink 1.6s infinite; }
+  .lights i:nth-child(3n) { animation-delay: .5s; } .lights i:nth-child(3n+1) { animation-delay: 1s; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; box-shadow: none; } }
+  @media (prefers-reduced-motion: reduce) { .lights i { animation: none; } }
+
+  header { text-align: center; padding: 14px 16px 6px; }
   .tent { font-size: 34px; line-height: 1; filter: drop-shadow(0 2px 6px #000); }
   h1 { margin: 6px 0 2px; font-family: Georgia, "Times New Roman", serif; font-size: 26px;
     letter-spacing: .04em; color: var(--gold); text-shadow: 0 2px 0 #000, 0 0 18px rgba(232,184,90,.25); }
   .sub { color: var(--muted); font-size: 13px; }
   .sub b { color: var(--text); font-weight: 600; }
   main { max-width: 720px; margin: 0 auto; padding: 8px 12px 28px; }
-  .tips { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line);
-    border-radius: 10px; padding: 12px 14px; margin: 10px 0 18px; }
-  .tips summary { cursor: pointer; color: var(--gold); font-weight: 700; list-style: none; }
-  .tips summary::-webkit-details-marker { display: none; }
-  .tips summary::after { content: " ▾"; color: var(--gold-dim); }
-  .tips[open] summary::after { content: " ▴"; }
-  .tips ul { margin: 10px 0 0; padding-left: 18px; }
-  .tips li { margin: 4px 0; }
+  .notice { background: rgba(200,50,60,.12); border: 1px solid rgba(200,50,60,.4); border-radius: 8px;
+    padding: 8px 12px; font-size: 13px; margin: 8px 0; }
+
+  /* --- Обзор тиров --- */
+  .overview { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px; margin: 8px 0 12px; }
+  .ov-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+  .ov-row + .ov-row { border-top: 1px solid rgba(61,36,64,.6); }
+  .ov-heroes { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ov-heroes button { all: unset; cursor: pointer; position: relative; width: 52px; height: 30px; border-radius: 4px;
+    overflow: hidden; background: #000; border: 1px solid #000; transition: transform .12s; }
+  .ov-heroes button:active { transform: scale(.92); }
+  .ov-heroes img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ov-heroes button.full::after { content: ""; position: absolute; right: 2px; top: 2px; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--gold); box-shadow: 0 0 4px var(--gold); }
+  .ov-legend { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .ov-legend span { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-right: 4px; vertical-align: middle; }
+
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+  .actions .btn:first-child { grid-column: 1 / -1; }
+  .panel-head { padding: 18px 56px 6px 16px; position: relative; }
+  .panel-head h2 { margin: 0; font: 700 24px/1.15 Georgia, serif; color: var(--gold); }
+  .panel-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  select, textarea { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px; font: inherit; }
+  .checks { display: grid; gap: 6px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; font-size: 14px; cursor: pointer; }
+  .check input { margin-top: 3px; accent-color: var(--gold); width: 18px; height: 18px; flex: none; }
+  .check .r { margin-left: auto; font-weight: 800; flex: none; }
+  .result { margin-top: 14px; background: linear-gradient(180deg, #2a1a10, var(--panel)); border: 1px solid var(--gold-dim);
+    border-radius: 12px; padding: 12px; }
+  .result h4 { margin: 0 0 6px; color: var(--gold); font-size: 14px; }
+  .result .best { font-size: 16px; font-weight: 700; }
+  .exp-title { font: 700 20px/1.2 Georgia, serif; color: var(--gold); margin: 4px 0 8px; }
+  .row-btns { display: flex; gap: 8px; margin-top: 14px; }
+  .row-btns .btn { flex: 1; }
+  .btn { flex: 1; border: 1px solid var(--gold-dim); background: linear-gradient(180deg, #3a2412, #22140b);
+    color: var(--gold); border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
+  .btn:active { transform: translateY(1px); }
+
+  .fold { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .fold summary { cursor: pointer; color: var(--gold); font-weight: 700; list-style: none; }
+  .fold summary::-webkit-details-marker { display: none; }
+  .fold summary::after { content: " ▾"; color: var(--gold-dim); }
+  .fold[open] summary::after { content: " ▴"; }
+  .fold ul { margin: 10px 0 0; padding-left: 18px; }
+  .fold li { margin: 4px 0; }
+  .fold .date { color: var(--gold-dim); font-weight: 700; }
+
   .tier { margin: 18px 0 8px; display: flex; align-items: center; gap: 10px; }
-  .tier-badge { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center;
+  .tier-badge { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; flex: none;
     font: 800 18px Georgia, serif; color: #160b10; box-shadow: inset 0 -3px 0 rgba(0,0,0,.25); }
+  .tier-badge.sm { width: 26px; height: 26px; font-size: 14px; }
+  .tier-badge.S { box-shadow: inset 0 -3px 0 rgba(0,0,0,.25), 0 0 14px rgba(255,90,78,.55); animation: glow 2.4s infinite; }
+  @keyframes glow { 50% { box-shadow: inset 0 -3px 0 rgba(0,0,0,.25), 0 0 4px rgba(255,90,78,.2); } }
   .tier-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
-  .hero { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 8px 0;
-    overflow: hidden; }
-  .hero > button { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px;
-    padding: 8px 12px 8px 8px; cursor: pointer; }
-  .hero img.portrait { width: 88px; height: 50px; object-fit: cover; border-radius: 6px; background: #000;
-    border: 1px solid #000; }
+
+  .hero { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px; cursor: pointer;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; padding: 8px 12px 8px 8px;
+    transition: border-color .15s, transform .12s; }
+  .hero:active { transform: scale(.985); border-color: var(--gold-dim); }
+  .hero img.portrait { width: 88px; height: 50px; object-fit: cover; border-radius: 6px; background: #000; border: 1px solid #000; flex: none; }
   .hero .name { font-weight: 700; font-size: 16px; }
   .hero .en { color: var(--muted); font-size: 12px; }
   .hero .souv-short { color: var(--gold); font-size: 12px; margin-top: 2px; }
-  .hero .chev { margin-left: auto; color: var(--gold-dim); transition: transform .2s; }
-  .hero.open .chev { transform: rotate(180deg); }
-  .details { display: none; padding: 4px 14px 14px; border-top: 1px dashed var(--line); }
-  .hero.open .details { display: block; }
-  .sec { margin-top: 12px; }
-  .sec h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--gold-dim); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--panel-2); border: 1px solid var(--line);
-    border-radius: 6px; padding: 4px 8px; font-size: 13px; }
-  .chip img { width: 28px; height: 21px; object-fit: cover; border-radius: 3px; }
+  .hero .badge-full { margin-left: auto; flex: none; font-size: 11px; color: var(--gold); border: 1px solid var(--gold-dim);
+    border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .hero .badge-full.part { color: var(--muted); border-color: var(--line); }
+  .hero .badge-full.ai { color: var(--C); border-color: rgba(127,179,232,.5); }
+  .ov-heroes button.ai::after { content: ""; position: absolute; right: 2px; top: 2px; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--C); box-shadow: 0 0 4px var(--C); }
+  .ov-legend span.ai { background: var(--C); margin-left: 8px; }
+  .tag-ai { display: inline-block; margin-left: 6px; font-size: 10px; letter-spacing: .05em; text-transform: none;
+    color: var(--C); border: 1px solid rgba(127,179,232,.5); border-radius: 999px; padding: 0 6px; vertical-align: middle; }
+  .ai-note { background: rgba(127,179,232,.08); border: 1px solid rgba(127,179,232,.35); border-radius: 8px;
+    padding: 8px 10px; font-size: 13px; color: var(--text); margin-top: 10px; }
+
+  /* --- Экран героя --- */
+  .sheet { position: fixed; inset: 0; z-index: 10; background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch;
+    transform: translateY(100%); transition: transform .28s cubic-bezier(.2,.8,.2,1); visibility: hidden; }
+  .sheet.open { transform: none; visibility: visible; }
+  .hv-top { position: relative; min-height: 250px; display: flex; align-items: flex-end; overflow: hidden;
+    background: radial-gradient(400px 220px at 70% 40%, color-mix(in srgb, var(--tc) 35%, transparent), transparent 70%), #0c060d; }
+  .hv-top img.render { position: absolute; right: -70px; bottom: -20px; height: 320px; width: auto; max-width: none;
+    filter: drop-shadow(0 10px 30px #000); opacity: 0; transition: opacity .4s; }
+  .hv-top img.render.ok { opacity: 1; }
+  .hv-top::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 0%, transparent 55%),
+    linear-gradient(90deg, rgba(12,6,13,.8) 0%, transparent 45%); }
+  .hv-title { position: relative; z-index: 1; padding: 0 16px 14px; max-width: 70%; }
+  .hv-title h2 { margin: 6px 0 0; font: 700 26px/1.1 Georgia, serif; color: var(--gold); text-shadow: 0 2px 0 #000; }
+  .hv-title .en { color: var(--muted); font-size: 13px; }
+  .close { position: absolute; z-index: 2; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--line); background: rgba(0,0,0,.55); color: var(--text); font-size: 18px; cursor: pointer; }
+  body.in-tg .close { display: none; }
+  .hv-body { max-width: 720px; margin: 0 auto; padding: 4px 14px 30px; }
+  .quote { position: relative; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px 10px 46px; margin: 6px 0 4px; font-style: italic; }
+  .quote::before { content: "🎤"; position: absolute; left: 12px; top: 9px; font-style: normal; font-size: 20px; }
+  .quote small { display: block; font-style: normal; color: var(--gold-dim); font-size: 11px; margin-top: 4px; }
+  .sec { margin-top: 16px; }
+  .sec h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--gold-dim); }
   .souv { background: var(--panel-2); border-left: 3px solid var(--gold); border-radius: 6px; padding: 6px 10px; margin: 6px 0; }
   .souv .t { font-weight: 700; color: var(--gold); }
   .souv .n { color: var(--muted); font-size: 13px; }
-  .tip { background: rgba(200,50,60,.08); border: 1px solid rgba(200,50,60,.3); border-radius: 6px; padding: 8px 10px; }
-  .src { margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 6px; padding: 4px 8px; font-size: 13px; }
+  .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .item { all: unset; box-sizing: border-box; cursor: pointer; background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px; text-align: center; font-size: 12px; line-height: 1.2; transition: transform .12s; }
+  .item:active { transform: scale(.95); }
+  .item img { width: 100%; aspect-ratio: 88 / 64; object-fit: cover; border-radius: 5px; display: block; margin-bottom: 4px; background: #000; }
+  .item .cost { color: var(--gold); font-size: 11px; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 7px 10px 7px 40px; margin: 6px 0; background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+  .steps li::before { content: counter(s); position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px;
+    border-radius: 50%; display: grid; place-items: center; font: 800 12px Georgia, serif; color: #160b10; background: var(--gold); }
+  .steps li b { color: var(--gold); }
+  .bar { margin: 8px 0; }
+  .bar .lbl { display: flex; justify-content: space-between; font-size: 13px; }
+  .bar .lbl span:last-child { color: var(--gold); font-weight: 700; }
+  .bar .track { height: 8px; border-radius: 999px; background: #0c060d; border: 1px solid var(--line); overflow: hidden; margin-top: 3px; }
+  .bar .fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--red), var(--gold));
+    transition: width .7s cubic-bezier(.2,.8,.2,1); }
+  .tip { background: rgba(200,50,60,.08); border: 1px solid rgba(200,50,60,.3); border-radius: 8px; padding: 8px 10px; }
+  .src { margin-top: 14px; font-size: 12px; color: var(--muted); }
   .src a { color: var(--gold-dim); }
   .empty { color: var(--muted); font-style: italic; font-size: 13px; }
+  .share { margin-top: 18px; width: 100%; }
+
+  /* --- Подсказка предмета --- */
+  .pop-bg { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.55); opacity: 0; visibility: hidden; transition: opacity .2s; }
+  .pop-bg.open { opacity: 1; visibility: visible; }
+  .pop { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; max-height: 75vh; overflow-y: auto; background: var(--panel);
+    border-top: 2px solid var(--gold-dim); border-radius: 16px 16px 0 0; padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+    transform: translateY(100%); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .pop.open { transform: none; }
+  .pop .ph { display: flex; gap: 12px; align-items: center; }
+  .pop .ph img { width: 66px; height: 48px; border-radius: 6px; object-fit: cover; background: #000; }
+  .pop .ph b { font-size: 17px; color: var(--gold); display: block; }
+  .pop .ph span { color: var(--gold-dim); font-size: 13px; }
+  .pop ul { margin: 10px 0; padding-left: 18px; font-size: 14px; }
+  .pop .ab { background: var(--panel-2); border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 13px; }
+  .pop .ab b { color: var(--gold); }
+  .pop .comp { font-size: 13px; color: var(--muted); }
+  .pop .note { font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+  canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
   footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 16px 24px; }
   .err { text-align: center; color: var(--red); padding: 40px 16px; }
 </style>
 </head>
 <body>
+<div class="lights" id="lights" aria-hidden="true"></div>
 <header>
   <div class="tent">🎪</div>
   <h1>Балаган безумия</h1>
@@ -87,85 +216,436 @@
 <main id="app"><div class="empty" style="text-align:center;padding:40px">Загружаю билды…</div></main>
 <footer>Данные собраны по свежим гайдам и тир-листам. Статистики винрейтов по режиму в открытом доступе нет.</footer>
 
-<script>
-  const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#120a14'); tg.setBackgroundColor('#120a14'); } catch (e) {} }
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="pop-bg" id="popBg"></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true"></div>
+<canvas id="confetti"></canvas>
 
-  const CDN = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react';
+<script>
+  const tg = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== undefined ? window.Telegram.WebApp : null;
+  const inTelegram = !!(tg && tg.platform && tg.platform !== 'unknown');
+  if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#120a14'); tg.setBackgroundColor('#120a14'); } catch (e) {} }
+  if (inTelegram) document.body.classList.add('in-tg');
+
+  const CDN = 'https://cdn.cloudflare.steamstatic.com/apps/dota2';
+  const portrait = (n) => `${CDN}/images/dota_react/heroes/${n}.png`;
+  const render = (n) => `${CDN}/videos/dota_react/heroes/renders/${n}.png`;
+  const itemImg = (n) => `${CDN}/images/dota_react/items/${n}.png`;
   const TIER_ORDER = ['S', 'A', 'B', 'C', 'D', '?'];
+  const CACHE_KEY = 'balagan-builds-v1';
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const label = (x) => typeof x === 'string' ? x : (x.ru || x.en || x.name || '');
-  const srcLink = (u, i) => typeof u === 'string'
-    ? `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}</a>`
-    : `<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.what || 'источник')}</a>${u.date ? ` (${esc(new Date(u.date).toLocaleDateString('ru-RU'))})` : ''}`;
+  const fmtDate = (d) => d ? new Date(d).toLocaleDateString('ru-RU') : '—';
+  const haptic = (kind) => { try { kind === 'tap' ? tg.HapticFeedback.selectionChanged() : tg.HapticFeedback.impactOccurred(kind); } catch (e) {} };
+  const hasFull = (h) => (h.items || []).length > 0;
+  const analyzed = (h, f) => (h.analysis || []).includes(f);
+  // Полный билд из гайда, собранный по анализу, или только тир и сувениры.
+  const kind = (h) => !hasFull(h) ? 'part' : (analyzed(h, 'items') ? 'ai' : 'guide');
 
-  function chip(x, kind) {
-    const text = label(x);
-    const key = typeof x === 'object' && (x.key || (kind === 'items' && x.name));
-    const img = key ? `<img src="${CDN}/${kind}/${esc(key)}.png" alt="" loading="lazy" onerror="this.remove()">` : '';
-    const note = typeof x === 'object' && x.note ? ` <span class="en">· ${esc(x.note)}</span>` : '';
-    return `<span class="chip">${img}${esc(text)}${note}</span>`;
+  let DATA = null, ITEMS = {}, current = null;
+
+  // --- Гирлянда ---
+  (() => {
+    const colors = ['#ff5a4e', '#f2a33a', '#e6d35a', '#7fe08a', '#7fb3e8', '#c58af0'];
+    const n = Math.max(10, Math.floor(window.innerWidth / 26));
+    document.getElementById('lights').innerHTML = Array.from({ length: n }, (_, i) => `<i style="--c:${colors[i % colors.length]}"></i>`).join('');
+  })();
+
+  // --- Загрузка с запасным кэшем: битый или недоступный builds.json не ломает аппку ---
+  function valid(d) {
+    return d && Array.isArray(d.heroes) && d.heroes.length > 0 && d.heroes.every((h) => h && h.name && h.tier);
   }
 
-  function section(title, items, render) {
-    if (!items || !items.length) return '';
-    return `<div class="sec"><h3>${title}</h3>${render(items)}</div>`;
+  async function load() {
+    let data = null, stale = false;
+    try {
+      const r = await fetch('builds.json?v=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      data = await r.json();
+      if (!valid(data)) throw new Error('bad data');
+      localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+    } catch (e) {
+      try { data = JSON.parse(localStorage.getItem(CACHE_KEY)); stale = valid(data); } catch (e2) { data = null; }
+    }
+    try {
+      const r = await fetch('items.json?v=' + (data && data.updated || ''));
+      if (r.ok) ITEMS = await r.json();
+    } catch (e) {}
+    if (!valid(data)) {
+      document.getElementById('app').innerHTML = '<div class="err">Не удалось загрузить билды. Попробуй позже.</div>';
+      return;
+    }
+    DATA = data;
+    renderList(stale);
+    openFromHash();
   }
 
-  function heroCard(h) {
+  // --- Главный экран ---
+  function renderList(stale) {
+    document.getElementById('updated').textContent = fmtDate(DATA.updated);
+    const byTier = {};
+    for (const h of DATA.heroes) (byTier[h.tier || '?'] ||= []).push(h);
+    const tiers = TIER_ORDER.filter((t) => byTier[t]);
+    const full = DATA.heroes.filter((h) => kind(h) === 'guide').length;
+    const ai = DATA.heroes.filter((h) => kind(h) === 'ai').length;
+    let html = stale ? '<div class="notice">Нет связи — показываю последние сохранённые билды.</div>' : '';
+
+    html += `<div class="overview">${tiers.map((t) => `<div class="ov-row">
+        <div class="tier-badge sm ${t}" style="background:var(--${t === '?' ? 'D' : t})">${t}</div>
+        <div class="ov-heroes">${byTier[t].map((h) => `<button type="button" data-hero="${esc(h.name)}" class="${kind(h) === 'guide' ? 'full' : kind(h) === 'ai' ? 'ai' : ''}" aria-label="${esc(h.ru || h.en)}"><img src="${portrait(esc(h.name))}" alt=""></button>`).join('')}</div>
+      </div>`).join('')}
+      <div class="ov-legend"><span></span>билд из гайда · ${full}${ai ? `<span class="ai"></span>собран по анализу · ${ai}` : ''}</div></div>`;
+
+    html += `<div class="actions"><button class="btn" type="button" id="random">🎲 Эдик, выбери за меня</button>
+      <button class="btn" type="button" id="expBtn">🧪 Экспериментальный билд</button>
+      <button class="btn" type="button" id="helpBtn">🆘 Помощь по факту</button></div>`;
+
+    if ((DATA.changelog || []).length) {
+      html += `<details class="fold"><summary>Что нового</summary><ul>${DATA.changelog.slice(0, 8).map((c) => `<li><span class="date">${esc(fmtDate(c.date))}</span> — ${esc(c.text)}</li>`).join('')}</ul></details>`;
+    }
+    if ((DATA.tips || []).length) {
+      html += `<details class="fold"><summary>Общие советы по режиму</summary><ul>${DATA.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>`;
+    }
+    for (const t of tiers) {
+      html += `<div class="tier"><div class="tier-badge ${t}" style="background:var(--${t === '?' ? 'D' : t})">${t}</div><div class="tier-line"></div></div>`;
+      html += byTier[t].map(heroRow).join('');
+    }
+    const app = document.getElementById('app');
+    app.innerHTML = html;
+    app.querySelectorAll('[data-hero]').forEach((b) => b.addEventListener('click', () => openHero(b.dataset.hero)));
+    document.getElementById('random').addEventListener('click', randomHero);
+    document.getElementById('expBtn').addEventListener('click', () => openPanel('exp', experimentPanel));
+    document.getElementById('helpBtn').addEventListener('click', () => openPanel('help', helpPanel));
+  }
+
+  function heroRow(h) {
     const souvs = (h.souvenirs || []).filter((s) => label(s));
-    const first = souvs[0] ? label(souvs[0]) : '';
-    return `<div class="hero">
-      <button type="button" aria-expanded="false">
-        <img class="portrait" src="${CDN}/heroes/${esc(h.name)}.png" alt="" loading="lazy">
+    const first = souvs[0] ? label(souvs[0]) : (h.souvenirs_rated && h.souvenirs_rated[0] ? h.souvenirs_rated[0].en : '');
+    return `<button class="hero" type="button" data-hero="${esc(h.name)}">
+        <img class="portrait" src="${portrait(esc(h.name))}" alt="" loading="lazy">
         <div>
           <div class="name">${esc(h.ru || h.name)}</div>
           <div class="en">${esc(h.en && h.en !== h.ru ? h.en : '')}</div>
           ${first ? `<div class="souv-short">🎁 ${esc(first)}</div>` : ''}
         </div>
-        <span class="chev">▾</span>
-      </button>
-      <div class="details">
-        ${section('Сувениры', souvs, (xs) => xs.map((s) => `<div class="souv"><div class="t">${esc(label(s))}${s.en && s.ru ? ` <span class="en">(${esc(s.en)})</span>` : ''}</div>${s.note ? `<div class="n">${esc(s.note)}</div>` : ''}</div>`).join(''))}
-        ${section('Рейтинг сувениров', h.souvenirs_rated, (xs) => `<div class="chips">${xs.map((x) => `<span class="chip"><b style="color:var(--${esc((x.rating || '?')[0])}, var(--muted))">${esc((x.rating || '?')[0])}</b> ${esc(x.en || x.ru)}${(x.rating || '').length > 1 ? ` <span class="en">· ${esc(x.rating.slice(1).replace(/^[,\s]+/, ''))}</span>` : ''}</span>`).join('')}</div>`)}
-        ${section('Предметы', h.items, (xs) => `<div class="chips">${xs.map((x) => chip(x, 'items')).join('')}</div>`)}
-        ${section('Примочки', h.augments, (xs) => `<div class="chips">${xs.map((x) => chip(x)).join('')}</div>`)}
-        ${section('Улучшения', h.upgrades, (xs) => `<div class="chips">${xs.map((x) => chip(x)).join('')}</div>`)}
-        ${h.tip ? `<div class="sec"><h3>Как играть</h3><div class="tip">${esc(h.tip)}</div></div>` : ''}
-        ${!souvs.length && !(h.items || []).length && !h.tip ? '<div class="empty sec">Подробного билда пока нет.</div>' : ''}
-        ${(h.sources || []).length ? `<div class="src">Источники: ${h.sources.map(srcLink).join(' · ')}</div>` : ''}
+        <span class="badge-full ${kind(h) === 'guide' ? '' : kind(h)}">${{ guide: 'из гайда', ai: 'по анализу', part: 'кратко' }[kind(h)]}</span>
+      </button>`;
+  }
+
+  function randomHero() {
+    haptic('medium');
+    const pool = DATA.heroes.filter((h) => kind(h) === 'guide');
+    const h = (pool.length ? pool : DATA.heroes)[Math.floor(Math.random() * (pool.length || DATA.heroes.length))];
+    openHero(h.name, true);
+  }
+
+  // --- Экран героя ---
+  function upgradeBar(text) {
+    const m = String(text).match(/^(.*?)\s*(\d+)\s*\/\s*(\d+)\s*$/);
+    if (!m) return `<div class="chip">${esc(text)}</div>`;
+    const pct = Math.min(100, Math.round((+m[2] / +m[3]) * 100));
+    return `<div class="bar"><div class="lbl"><span>${esc(m[1])}</span><span>${m[2]}/${m[3]}</span></div>
+      <div class="track"><div class="fill" data-w="${pct}"></div></div></div>`;
+  }
+
+  function augmentStep(text) {
+    const i = String(text).indexOf(':');
+    return i > 0 && i < 40 ? `<li><b>${esc(text.slice(0, i))}</b>${esc(text.slice(i))}</li>` : `<li>${esc(text)}</li>`;
+  }
+
+  let SECTION_HERO = null;
+  const FIELD_BY_TITLE = { 'Сувенир': 'souvenirs', 'Предметы': 'items', 'Примочки — по приоритету': 'augments', 'Постоянные улучшения': 'upgrades' };
+  function section(title, list, body) {
+    if (!list || !list.length) return '';
+    const tag = SECTION_HERO && analyzed(SECTION_HERO, FIELD_BY_TITLE[title]) ? '<span class="tag-ai">по анализу</span>' : '';
+    return `<div class="sec"><h3>${title}${tag}</h3>${body(list)}</div>`;
+  }
+
+  function heroView(h, picked) {
+    SECTION_HERO = h;
+    const souvs = (h.souvenirs || []).filter((s) => label(s));
+    const t = h.tier || '?';
+    const srcs = (h.sources || []).map((u, i) => typeof u === 'string'
+      ? `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}</a>`
+      : (u.url ? `<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.what || 'источник')}</a>` : esc(u.what || 'источник')) + (u.date ? ` (${esc(fmtDate(u.date))})` : '')).join(' · ');
+    return `
+      <div class="hv-top" style="--tc:var(--${t === '?' ? 'D' : t})">
+        <img class="render" src="${render(esc(h.name))}" alt="" onload="this.classList.add('ok')" onerror="this.src='${portrait(esc(h.name))}';this.onerror=null">
+        <button class="close" type="button" aria-label="Закрыть">✕</button>
+        <div class="hv-title">
+          <div class="tier-badge sm ${t}" style="background:var(--${t === '?' ? 'D' : t})">${t}</div>
+          <h2>${esc(h.ru || h.en)}</h2>
+          <div class="en">${esc(h.en && h.en !== h.ru ? h.en : '')}</div>
+        </div>
       </div>
-    </div>`;
+      <div class="hv-body">
+        ${h.edik ? `<div class="quote">${esc(h.edik)}<small>— Эдик${picked ? ', выбрал за тебя' : ''}</small></div>` : (picked ? '<div class="quote">Вот на нём и играй, не ной.<small>— Эдик, выбрал за тебя</small></div>' : '')}
+        ${section('Сувенир', souvs, (xs) => xs.map((s) => `<div class="souv"><div class="t">${esc(label(s))}</div>${s.note ? `<div class="n">${esc(s.note)}</div>` : ''}</div>`).join(''))}
+        ${section('Рейтинг сувениров', h.souvenirs_rated, (xs) => `<div class="chips">${xs.map((x) => {
+          const r = (x.rating || '?')[0];
+          const extra = (x.rating || '').length > 1 ? ` <span style="color:var(--muted)">· ${esc(x.rating.slice(1).replace(/^[,\s]+/, ''))}</span>` : '';
+          return `<span class="chip"><b style="color:var(--${esc(r)}, var(--muted))">${esc(r)}</b> ${esc(x.en || x.ru)}${extra}</span>`;
+        }).join('')}</div>`)}
+        ${section('Предметы', h.items, (xs) => `<div class="items">${xs.map((x) => {
+          const info = x.name && ITEMS[x.name];
+          return `<button class="item" type="button" data-item="${esc(x.name || '')}" data-en="${esc(x.en || '')}">
+            ${x.name ? `<img src="${itemImg(esc(x.name))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ''}
+            ${esc(x.en || (info && info.name) || x.name)}${info && info.cost ? `<div class="cost">${info.cost} зол.</div>` : ''}</button>`;
+        }).join('')}</div>`)}
+        ${section('Примочки — по приоритету', h.augments, (xs) => `<ol class="steps">${xs.map(augmentStep).join('')}</ol>`)}
+        ${section('Постоянные улучшения', h.upgrades, (xs) => xs.map(upgradeBar).join(''))}
+        ${h.tip ? `<div class="sec"><h3>Как играть${analyzed(h, 'tip') ? '<span class="tag-ai">по анализу</span>' : ''}</h3><div class="tip">${esc(h.tip)}</div></div>` : ''}
+        ${(h.analysis || []).length ? '<div class="ai-note">🧠 Разделы с пометкой «по анализу» собраны по механикам Dota 2 и правилам режима: готового гайда на этого героя пока нет. Работает, но не проверено сотней забегов.</div>' : ''}
+        ${!hasFull(h) ? '<div class="sec empty">Полного гайда на этого героя пока нет — только тир, сувениры и общий совет.</div>' : ''}
+        ${srcs ? `<div class="src">Источники: ${srcs}</div>` : ''}
+        <button class="btn share" type="button" id="share">📤 Скинуть билд в чат</button>
+      </div>`;
   }
 
-  function render(data) {
-    document.getElementById('updated').textContent = data.updated ? new Date(data.updated).toLocaleDateString('ru-RU') : '—';
-    const byTier = {};
-    for (const h of data.heroes || []) (byTier[h.tier || '?'] ||= []).push(h);
-    let html = '';
-    if ((data.tips || []).length) {
-      html += `<details class="tips"><summary>Общие советы по режиму</summary><ul>${data.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>`;
+  function openHero(name, picked, fromHash) {
+    const h = DATA.heroes.find((x) => x.name === name);
+    if (!h) return;
+    current = h;
+    haptic('tap');
+    const sheet = document.getElementById('sheet');
+    sheet.innerHTML = heroView(h, picked);
+    sheet.scrollTop = 0;
+    sheet.querySelector('.close').addEventListener('click', closeHero);
+    sheet.querySelector('#share').addEventListener('click', () => shareHero(h));
+    sheet.querySelectorAll('.item').forEach((b) => b.addEventListener('click', () => openItem(b.dataset.item, b.dataset.en)));
+    requestAnimationFrame(() => {
+      sheet.classList.add('open');
+      document.body.classList.add('locked');
+      setTimeout(() => sheet.querySelectorAll('.fill').forEach((f) => { f.style.width = f.dataset.w + '%'; }), 180);
+    });
+    if (!fromHash) history.pushState({ hero: name }, '', '#' + name);
+    if (inTelegram) { tg.BackButton.show(); }
+    if (h.tier === 'S') confetti();
+  }
+
+  function closeHero(fromPop) {
+    if (!current) return;
+    const steps = popOpen() && history.state && history.state.item ? 2 : 1;
+    current = null;
+    closeItem();
+    document.getElementById('sheet').classList.remove('open');
+    document.body.classList.remove('locked');
+    if (inTelegram) tg.BackButton.hide();
+    if (fromPop !== true && location.hash) history.go(-steps);
+  }
+
+  function openFromHash() {
+    const name = decodeURIComponent(location.hash.slice(1));
+    if (!name || !DATA.heroes.some((h) => h.name === name)) return;
+    // Ссылка сразу на героя: подкладываем главный экран в историю, чтобы «Назад» вёл на него, а не из аппки.
+    history.replaceState(null, '', location.pathname + location.search);
+    openHero(name, false);
+  }
+
+  const popOpen = () => document.getElementById('pop').classList.contains('open');
+  // Подсказка предмета добавляет шаг в историю, чтобы «Назад» закрывал сначала её, а потом героя.
+  const closeItemByUser = () => (history.state && history.state.item ? history.back() : closeItem());
+
+  window.addEventListener('popstate', () => {
+    if (popOpen() && !(history.state && history.state.item)) { closeItem(); return; }
+    const name = decodeURIComponent(location.hash.slice(1));
+    if (current && !name) closeHero(true);
+    else if (name && (!current || current.name !== name)) openHero(name, false, true);
+  });
+  if (tg) tg.onEvent('backButtonClicked', () => { if (popOpen()) closeItemByUser(); else closeHero(); });
+
+  // --- Общий экран для «Эксперимента» и «Помощи по факту» ---
+  function openPanel(key, build) {
+    haptic('medium');
+    current = { name: key, panel: true };
+    const sheet = document.getElementById('sheet');
+    sheet.innerHTML = `<button class="close" type="button" aria-label="Закрыть">✕</button><div id="panelBody"></div>`;
+    sheet.querySelector('.close').addEventListener('click', closeHero);
+    build(document.getElementById('panelBody'));
+    sheet.scrollTop = 0;
+    requestAnimationFrame(() => { sheet.classList.add('open'); document.body.classList.add('locked'); });
+    history.pushState({ panel: key }, '', '#' + key);
+    if (inTelegram) tg.BackButton.show();
+  }
+
+  const heroOptions = (sel) => `<option value="">🎲 Случайный герой</option>` + TIER_ORDER.flatMap((t) =>
+    DATA.heroes.filter((h) => (h.tier || '?') === t).map((h) => `<option value="${esc(h.name)}" ${h.name === sel ? 'selected' : ''}>${t} · ${esc(h.ru || h.en)}</option>`)).join('');
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = (arr) => arr.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  const rankOf = (r) => { const i = 'SABCD'.indexOf(String(r || '')[0]); return i < 0 ? 9 : i; };
+
+  function sendToChat(text) {
+    const url = location.href.split('#')[0];
+    if (inTelegram) tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text));
+    else if (navigator.share) navigator.share({ text, url }).catch(() => {});
+    else navigator.clipboard.writeText(text).then(() => alert('Скопировано — вставь в чат'), () => {});
+  }
+
+  // --- Экспериментальный билд: случайная угарная сборка из реальных сувениров и предметов режима ---
+  const EXP_TITLES = ['«Пьяный карусельщик»', '«Камри с пробегом»', '«Героиновый трип»', '«Корж одобряет»', '«Кислотный дождь»',
+    '«Полёт над гнездом»', '«Лада Калина Турбо»', '«Без тормозов»', '«Цирк уехал, клоун остался»', '«Салон закрыт на учёт»'];
+  const EXP_LINES = ['Сильно? Хуй знает. Смешно? Охуенно.', 'Если сработает — я гений, если нет — ты долбоёб.',
+    'Собирал под Коржа на репите, претензии к нему.', 'Тестировал в своём автосалоне, два стекла выбило.',
+    'На рейтинг не ставь, ставь на угар.', 'Проверено 12 годами опыта. Не в доте, правда.'];
+
+  function experimentPanel(root, heroName) {
+    root.innerHTML = `<div class="panel-head"><h2>🧪 Экспериментальный билд</h2><p>Случайная угарная сборка из реальных сувениров и предметов режима. Сильно не обещаем, весело — да.</p></div>
+      <div class="hv-body"><select id="expHero">${heroOptions(heroName)}</select><div id="expOut"></div>
+      <div class="row-btns"><button class="btn" type="button" id="expAgain">🔁 Ещё вариант</button><button class="btn" type="button" id="expShare">📤 В чат</button></div></div>`;
+    const sel = root.querySelector('#expHero');
+    let last = null;
+    const roll = () => {
+      haptic('light');
+      const h = sel.value ? DATA.heroes.find((x) => x.name === sel.value) : pick(DATA.heroes);
+      const souvs = [...new Set([...(h.souvenirs_rated || []).map((x) => x.en), ...(h.souvenirs || []).map(label)].filter(Boolean))];
+      const items = [...new Map(DATA.heroes.flatMap((x) => x.items || []).filter((i) => i.name).map((i) => [i.name, i])).values()];
+      const pts = { 'Атака': 0, 'Заклинания': 0, 'Лавка': 0, 'Скидки': 0, 'Везение': 0 };
+      const caps = { 'Атака': 18, 'Заклинания': 20, 'Лавка': 18, 'Скидки': 18, 'Везение': 18 };
+      for (let n = 0; n < 50;) { const k = pick(Object.keys(pts)); if (pts[k] < caps[k]) { pts[k]++; n++; } }
+      last = { h, title: pick(EXP_TITLES), souv: souvs.length ? pick(souvs) : 'что дадут', items: shuffle(items).slice(0, 6),
+        aug: shuffle(h.augments || []).slice(0, 3), pts, caps, line: pick(EXP_LINES) };
+      root.querySelector('#expOut').innerHTML = `<div class="result">
+        <div class="exp-title">${esc(last.title)}</div>
+        <div><b>${esc(h.ru || h.en)}</b> · тир ${esc(h.tier)}</div>
+        <div class="sec"><h3>Сувенир</h3><div class="souv"><div class="t">${esc(last.souv)}</div><div class="n">потому что почему бы и нет</div></div></div>
+        <div class="sec"><h3>Предметы</h3><div class="items">${last.items.map((x) => `<div class="item"><img src="${itemImg(esc(x.name))}" alt="">${esc(x.en || x.name)}</div>`).join('')}</div></div>
+        ${last.aug.length ? `<div class="sec"><h3>Примочки — вразнобой</h3><ol class="steps">${last.aug.map(augmentStep).join('')}</ol></div>` : ''}
+        <div class="sec"><h3>Улучшения — на удачу</h3>${Object.keys(pts).map((k) => upgradeBar(`${k} ${pts[k]}/${caps[k]}`)).join('')}</div>
+        <div class="quote">${esc(last.line)}<small>— Эдик</small></div></div>`;
+      setTimeout(() => root.querySelectorAll('.fill').forEach((f) => { f.style.width = f.dataset.w + '%'; }), 60);
+    };
+    root.querySelector('#expAgain').addEventListener('click', roll);
+    sel.addEventListener('change', roll);
+    root.querySelector('#expShare').addEventListener('click', () => {
+      if (!last) return;
+      sendToChat(`🧪 Экспериментальный билд ${last.title} на ${last.h.ru || last.h.en}\n🎁 ${last.souv}\n🗡 ${last.items.map((i) => i.en || i.name).join(', ')}\nЭдик, оцени этот высер`);
+    });
+    roll();
+  }
+
+  // --- Помощь по факту: что выпало в начале забега → что брать ---
+  function helpPanel(root) {
+    root.innerHTML = `<div class="panel-head"><h2>🆘 Помощь по факту</h2><p>Выбери героя и отметь, что тебе предложили. Подскажу по рейтингам и приоритетам из билдов, а подробно разберёт Эдик в чате.</p></div>
+      <div class="hv-body"><select id="helpHero"><option value="">— кто выпал? —</option>${heroOptions().replace('<option value="">🎲 Случайный герой</option>', '')}</select>
+      <div id="helpForm"></div></div>`;
+    const sel = root.querySelector('#helpHero');
+    sel.addEventListener('change', () => drawForm(DATA.heroes.find((x) => x.name === sel.value)));
+
+    function drawForm(h) {
+      const form = root.querySelector('#helpForm');
+      if (!h) { form.innerHTML = ''; return; }
+      haptic('tap');
+      const rated = new Map((h.souvenirs_rated || []).map((x) => [x.en, x.rating]));
+      const souvs = [...new Set([...(h.souvenirs || []).map(label), ...rated.keys()].filter(Boolean))];
+      const augs = h.augments || [];
+      form.innerHTML = `
+        <div class="sec"><h3>Какие сувениры предложили</h3><div class="checks">${souvs.map((x, i) => `<label class="check"><input type="checkbox" name="souv" value="${i}"><span>${esc(x)}</span>${rated.get(x) ? `<span class="r" style="color:var(--${esc(rated.get(x)[0])})">${esc(rated.get(x)[0])}</span>` : ''}</label>`).join('') || '<div class="empty">Сувениры этого героя не известны.</div>'}</div></div>
+        ${augs.length ? `<div class="sec"><h3>Какие примочки дают (если уже дошёл)</h3><div class="checks">${augs.map((x, i) => `<label class="check"><input type="checkbox" name="aug" value="${i}"><span>${esc(x)}</span></label>`).join('')}</div></div>` : ''}
+        <div class="sec"><h3>Что ещё выпало (необязательно)</h3><textarea id="helpExtra" rows="2" placeholder="реликвии, торговцы, сколько золота…"></textarea></div>
+        <button class="btn share" type="button" id="helpGo">🧠 Подсказать</button>
+        <div id="helpOut"></div>`;
+      form.querySelector('#helpGo').addEventListener('click', () => {
+        haptic('medium');
+        const chosenS = [...form.querySelectorAll('input[name=souv]:checked')].map((c) => souvs[+c.value]);
+        const chosenA = [...form.querySelectorAll('input[name=aug]:checked')].map((c) => augs[+c.value]);
+        const extra = form.querySelector('#helpExtra').value.trim();
+        const guideOrder = (h.souvenirs || []).map(label);
+        const bestS = chosenS.slice().sort((a, b) => (rankOf(rated.get(a)) - rankOf(rated.get(b))) ||
+          ((guideOrder.indexOf(a) + 1 || 99) - (guideOrder.indexOf(b) + 1 || 99)))[0];
+        const orderedA = chosenA.slice().sort((a, b) => augs.indexOf(a) - augs.indexOf(b));
+        const out = form.querySelector('#helpOut');
+        out.innerHTML = `<div class="result">
+          ${bestS ? `<h4>Бери сувенир</h4><div class="best">🎁 ${esc(bestS)}${rated.get(bestS) ? ` <span style="color:var(--${esc(rated.get(bestS)[0])})">(${esc(rated.get(bestS)[0])})</span>` : ''}</div>` : '<h4>Сувениры не отмечены</h4>'}
+          ${orderedA.length ? `<div class="sec"><h3>Примочки — в таком порядке</h3><ol class="steps">${orderedA.map(augmentStep).join('')}</ol></div>` : ''}
+          ${(h.items || []).length ? `<div class="sec"><h3>Дальше собирай</h3><div class="chips">${h.items.slice(0, 6).map((i) => `<span class="chip">${esc(i.en || i.name)}</span>`).join('')}</div></div>` : ''}
+          ${h.tip ? `<div class="sec"><h3>Как играть</h3><div class="tip">${esc(h.tip)}</div></div>` : ''}
+          <button class="btn share" type="button" id="askEdik">🎤 Спросить Эдика в чате</button></div>`;
+        out.querySelector('#askEdik').addEventListener('click', () => sendToChat(
+          `эдик, помоги по балагану, наролилось: ${h.ru || h.en}` +
+          (chosenS.length ? `; сувениры: ${chosenS.join(', ')}` : '') +
+          (chosenA.length ? `; примочки: ${chosenA.join('; ')}` : '') + (extra ? `; ещё: ${extra}` : '')));
+        out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     }
-    for (const t of TIER_ORDER) {
-      if (!byTier[t]) continue;
-      html += `<div class="tier"><div class="tier-badge" style="background:var(--${t === '?' ? 'D' : t})">${t}</div><div class="tier-line"></div></div>`;
-      html += byTier[t].map(heroCard).join('');
+  }
+
+  // --- Подсказка предмета ---
+  function openItem(key, en) {
+    const info = ITEMS[key];
+    const pop = document.getElementById('pop');
+    const img = key ? `<img src="${itemImg(esc(key))}" alt="" onerror="this.style.visibility='hidden'">` : '';
+    if (!info) {
+      pop.innerHTML = `<div class="ph">${img}<div><b>${esc(en || key)}</b><span>предмет ивента</span></div></div>
+        <div class="note">Подробного описания для этого предмета нет.</div>`;
+    } else {
+      pop.innerHTML = `<div class="ph">${img}<div><b>${esc(info.name)}</b>${info.cost ? `<span>💰 ${info.cost} золота</span>` : ''}</div></div>
+        ${info.components.length ? `<div class="comp" style="margin-top:10px">Собирается из: ${info.components.map(esc).join(' + ')}</div>` : ''}
+        ${info.attrib.length ? `<ul>${info.attrib.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+        ${info.abilities.map((a) => `<div class="ab"><b>${esc(a.title)}</b>${a.type ? ` <span style="color:var(--muted)">· ${esc(a.type)}</span>` : ''}<br>${esc(a.text)}</div>`).join('')}
+        <div class="note">Данные OpenDota для обычной Dota 2; в «Балагане» цены в лавке могут отличаться.</div>`;
     }
-    const app = document.getElementById('app');
-    app.innerHTML = html || '<div class="empty">Билдов пока нет.</div>';
-    app.querySelectorAll('.hero > button').forEach((b) => b.addEventListener('click', () => {
-      const card = b.parentElement;
-      const open = card.classList.toggle('open');
-      b.setAttribute('aria-expanded', open);
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+    haptic('light');
+    if (!popOpen()) history.pushState({ item: key || en, hero: current && current.name }, '', location.hash);
+    document.getElementById('popBg').classList.add('open');
+    pop.classList.add('open');
+  }
+  function closeItem() {
+    document.getElementById('popBg').classList.remove('open');
+    document.getElementById('pop').classList.remove('open');
+  }
+  document.getElementById('popBg').addEventListener('click', closeItemByUser);
+
+  // --- Поделиться ---
+  function shareText(h) {
+    const parts = [`🎪 Билд на ${h.ru || h.en} (тир ${h.tier}) — Балаган безумия`];
+    const s = (h.souvenirs || []).find((x) => label(x));
+    if (s) parts.push(`🎁 ${label(s)}`);
+    if ((h.items || []).length) parts.push('🗡 ' + h.items.map((i) => i.en || i.name).join(', '));
+    return parts.join('\n');
+  }
+  async function shareHero(h) {
+    haptic('medium');
+    const url = location.href.split('#')[0] + '#' + h.name;
+    const text = shareText(h);
+    if (inTelegram) {
+      tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text));
+    } else if (navigator.share) {
+      try { await navigator.share({ title: 'Балаган безумия', text, url }); } catch (e) {}
+    } else {
+      try { await navigator.clipboard.writeText(text + '\n' + url); alert('Скопировано — вставь в чат'); } catch (e) {}
+    }
+  }
+
+  // --- Конфетти для S-тира ---
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = document.getElementById('confetti');
+    const ctx = c.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+    const colors = ['#ff5a4e', '#e8b85a', '#e6d35a', '#7fb3e8', '#c58af0', '#ffffff'];
+    const bits = Array.from({ length: 90 }, () => ({
+      x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .3,
+      vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 3, r: Math.random() * Math.PI,
+      vr: (Math.random() - .5) * .3, w: 5 + Math.random() * 5, h: 8 + Math.random() * 6, c: colors[(Math.random() * colors.length) | 0],
     }));
+    const t0 = performance.now();
+    (function frame(t) {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const b of bits) {
+        b.vy += .28; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.fillStyle = b.c;
+        ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); ctx.restore();
+      }
+      if (t - t0 < 2200) requestAnimationFrame(frame); else ctx.clearRect(0, 0, innerWidth, innerHeight);
+    })(t0);
   }
 
-  fetch('builds.json?v=' + Date.now())
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(render)
-    .catch(() => { document.getElementById('app').innerHTML = '<div class="err">Не удалось загрузить билды. Попробуй позже.</div>'; });
+  // --- Офлайн: аппка открывается мгновенно и без сети ---
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  load();
 </script>
 </body>
 </html>
