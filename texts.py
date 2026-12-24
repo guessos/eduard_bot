@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+import re
 from datetime import datetime
 
 import config
@@ -11,11 +12,24 @@ import llm
 import persona
 from countries import Country
 
+# Нежная концовка в обычном диалоге: «Люблю тебя, пиздюк.», «Обнимаю, зайка!» и т.п.
+_AFFECTION_TAIL = re.compile(
+    r"(?:(?<=[.!?…)])|^)\s*[^.!?…]*\b(?:люблю\s+(?:тебя|вас)|обнимаю|целую|чмоки|целу[ею]м)\b[^.!?…]*[.!?…)]*\s*$",
+    re.IGNORECASE,
+)
+
+
+def strip_affection(text: str) -> str:
+    """Отрезает последнее предложение, если это признание в любви. Если других предложений нет — оставляет как есть."""
+    cut = _AFFECTION_TAIL.sub("", text).rstrip()
+    return cut if len(cut) >= 10 else text
+
 
 async def reply(chat_id: int, author: str, spontaneous: bool = False) -> str:
     history = await db.get_history(chat_id, config.HISTORY_LIMIT)
     prompt = (persona.PROMPT_SPONTANEOUS if spontaneous else persona.PROMPT_REPLY).format(author=author)
-    return await llm.ask(prompt, history) or persona.fallback_insult(author)
+    text = await llm.ask(prompt, history)
+    return strip_affection(text) if text else persona.fallback_insult(author)
 
 
 async def roast(chat_id: int, author: str, text: str) -> str:

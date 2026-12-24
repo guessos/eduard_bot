@@ -186,3 +186,11 @@ async def test_ny_bred_min_length():
 def test_demotivator_png():
     data = image.make_demotivator(Image.new("RGB", (300, 200), "red"), "строка один", "строка два")
     assert data[:8] == b"\x89PNG\r\n\x1a\n"
+
+
+def test_strip_affection_tail():
+    import texts
+
+    assert texts.strip_affection("Иди нахуй, зайка. Люблю тебя, пиздюк.") == "Иди нахуй, зайка."
+    assert texts.strip_affection("Купи Камри, хуйло. Обнимаю!") == "Купи Камри, хуйло."
+    assert texts.strip_affection("Ну ты и мудак, дорогуша.") == "Ну ты и мудак, дорогуша."
